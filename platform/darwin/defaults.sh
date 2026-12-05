@@ -73,6 +73,8 @@ readonly SPRING_LOAD_NO_DELAY=0
 # --- Screen ---
 readonly SCREENSAVER_PASSWORD_REQUIRED=1
 readonly SCREENSAVER_PASSWORD_DELAY_IMMEDIATE=0
+# Lock Screen app takes over screensaver-password settings on macOS 14+
+readonly SCREEN_PASSWORD_LAST_MAJOR=13
 
 # --- Dock ---
 readonly EXPOSE_ANIMATION_FAST=0.1
@@ -196,7 +198,7 @@ _screen() {
   # (Ignored on macOS 14+ where Lock Screen manages this)
   local macos_major
   macos_major="$(sw_vers -productVersion | cut -d. -f1)"
-  if (( macos_major < 14 )); then
+  if (( macos_major <= SCREEN_PASSWORD_LAST_MAJOR )); then
     defaults write com.apple.screensaver askForPassword \
       -int "${SCREENSAVER_PASSWORD_REQUIRED}"
     defaults write com.apple.screensaver askForPasswordDelay \

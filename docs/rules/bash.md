@@ -595,6 +595,19 @@ the branching logic readable at a glance.
 `if`, `while`, or `until` conditions are boolean expressions and must
 NOT be split.
 
+**Exception — `set -e` idioms**: under mandatory `set -euo pipefail`,
+these standalone `||` forms are the standard error-handling toolkit and
+are sanctioned (plain-quoted examples; see setup.sh for live usage):
+
+```bash
+cmd || rc=$?      # capture the exit code set -e would abort on
+cmd || true       # best-effort step whose failure is tolerated
+var=$(cmd) || log_warn "fallback"   # fallback value on failure
+```
+
+The ban still targets `&&`/`||` used to hide genuine branching (the
+WRONG examples above); the exception covers only these three shapes.
+
 ```bash
 # WRONG — standalone control flow hidden behind operators
 [[ -f "$file" ]] && cat "$file"

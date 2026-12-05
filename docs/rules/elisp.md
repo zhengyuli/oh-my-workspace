@@ -382,10 +382,12 @@ Use `defconst` for named constants.
 
 ### Variable Assignment
 
-Use `setq` consistently for all variable assignments.  Reserve `setopt`
-(Emacs 29+) only for variables where the custom setter side-effect is
-explicitly needed (e.g., `setopt indicate-empty-lines t` triggers the
-display update that `setq` would skip).  When in doubt, use `setq`.
+Use `setq` for plain `defvar` variables and options without custom
+setters.  Use `setopt` (Emacs 29+) for `defcustom` variables — it fires
+the custom setter that `setq` silently bypasses (e.g., `setopt
+indicate-empty-lines t` triggers the display update `setq` would skip).
+Inside use-package, `:custom` is the defcustom equivalent.  When in
+doubt about a package variable, use `setopt`.
 
 ### Hook Functions
 
@@ -459,12 +461,13 @@ All package configuration must use `use-package`. Follow this keyword order:
 
 ### :custom vs setq
 
-Prefer `setq` inside `:config` over `:custom` for setting package variables.
-`:custom` routes assignments through `customize-set-variable`, which triggers
-custom setters and marks values as "set by user" — use it only when a
-package's setter side-effect is explicitly needed.  For ordinary variable
-assignments `setq` is simpler and consistent with the project's Variable
-Assignment rule.
+Match the assignment form to the variable kind.  For `defcustom`
+variables use `setopt` (or `:custom` inside use-package): plain `setq`
+bypasses the custom setter, so side effects the package attaches to the
+variable (redisplay, hooks, rebuilds) silently never run — the classic
+footgun.  For plain `defvar` and built-in options without setters,
+`setq` is simpler and consistent with the project's Variable Assignment
+rule.  When in doubt about a package variable, use `setopt`.
 
 ### Lazy Loading
 

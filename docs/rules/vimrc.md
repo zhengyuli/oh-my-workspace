@@ -5,8 +5,10 @@ paths:
 
 # Vim Script Configuration Files
 
-This rule targets **Vim only**. Neovim-specific features (`:checkhealth`,
-built-in LSP, Lua config) are out of scope.
+This rule covers `editor/vim/vimrc`, which serves **both** editors: the
+Vim script half is the lightweight fallback; the Neovim half (lazy.nvim,
+built-in LSP, embedded `lua << EOF`) follows the Vim script rules for
+shared structure plus the Neovim section below for Lua-specific rules.
 
 Standards for Vim configuration files (vimrc, .vim).
 
@@ -219,9 +221,28 @@ endfunction
 
 ### Plugin Management
 
-No plugin manager by design. Vim is a lightweight fallback editor; Doom Emacs
-is the primary editor. Optional plugin support degrades gracefully (e.g.,
-vim-fugitive branch in statusline shows empty string when absent).
+Plain Vim has no plugin manager by design — it is the lightweight
+fallback editor.  Neovim uses lazy.nvim (bootstrapped in-place) for the
+primary editing experience; see the Neovim section below.  Optional
+plugin support degrades gracefully (e.g., vim-fugitive branch in
+statusline shows empty string when absent).
+
+### Neovim Section
+
+The embedded Neovim half of the vimrc follows these additional rules:
+
+- **Embedded Lua naming**: global Lua functions exposed for mappings or
+  autocmds MUST be prefixed (`_G.vimrc#telescope_live_grep_word` or an
+  `omw_` prefix) — never an unprefixed `_G` name; the prefix namespace
+  mirrors the Vim script `s:` discipline.
+- **Security**: `set nomodeline` is a stated requirement (modelines are
+  an execution vector in untrusted files); do not remove it.
+- **nocompatible**: with the config loaded via VIMINIT, `nocompatible`
+  is guaranteed by the shell-side `set nocp` preamble (00-env.zsh sets
+  `VIMINIT`) — do not rely on it being implicit in every entry path.
+- **Lua validation**: `vint` cannot lint embedded Lua; syntax-check the
+  Lua blocks by loading the config headless in nvim (the style gate's
+  vimrc test does this).
 
 ### Options: `set` vs `let`
 
@@ -285,7 +306,11 @@ augroup END
 
 ### Conditional Logic
 
-Use `has('feature')` for capability checks, not version numbers.
+Prefer `has('feature')` for capability checks.  Version-prefixed
+`has()` — e.g. `has('nvim-0.11')` — is the sanctioned way to gate APIs
+that only exist above a version (Vim's own design; plain feature names
+cannot express "API introduced in X").  Do not gate on version numbers
+for capabilities that have a feature name.
 
 ```vim
 if has('clipboard')

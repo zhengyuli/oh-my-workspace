@@ -29,6 +29,11 @@
 # Extend timeout for slow commands (default 500ms)
 command_timeout = 2000
 
+# Root prompt format: custom date/time modules on the right.
+# Must stay ABOVE the first [table] — a root key after any table header
+# becomes a key of that table (tomllib calls this class of bug "silent").
+format = '$all${custom.rdate}${custom.rtime}$line_break$character'
+
 # Use lock icon to mark read-only directories
 [directory]
 read_only = " 󰌾"
@@ -52,8 +57,6 @@ disabled = true
 # -----------------------------------------------------------------------------
 # Custom Modules
 # -----------------------------------------------------------------------------
-
-format = '$all${custom.rdate}${custom.rtime}$line_break$character'
 
 [custom.rdate]
 command = "date '+%Y-%m-%d'"

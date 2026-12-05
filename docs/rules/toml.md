@@ -365,16 +365,20 @@ symbol = " "  # Python icon
 symbol = " "
 ```
 
-### Don't: Trailing Commas
+### Don't: Trailing Commas in Inline Tables
 
-TOML does not support trailing commas.
+Per the TOML 1.0 spec, arrays MAY end with a trailing comma (idiomatic
+in multiline arrays); inline tables must NOT.
 
 ```toml
-# WRONG
-items = ["a", "b",]
+# OK — trailing comma in a (multiline) array
+items = [
+  "a",
+  "b",
+]
 
-# CORRECT
-items = ["a", "b"]
+# WRONG — trailing comma in an inline table
+point = { x = 1, y = 2, }
 ```
 
 ## Security

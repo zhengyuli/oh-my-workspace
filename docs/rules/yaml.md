@@ -75,9 +75,10 @@ gui:
   showRandomMark: false
 
 git:
-  paging:
-    colorArg: always
-    pager: delta
+  # lazygit v0.56+ uses a `pagers` list (extraLinesBeforeLogin etc. supported)
+  pagers:
+    - colorArg: always
+      pager: delta --dark --paging=never
 ```
 
 ### YAML Top-Level Keys vs. Delimiter Hierarchy
