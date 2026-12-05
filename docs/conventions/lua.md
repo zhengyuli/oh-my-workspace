@@ -26,9 +26,36 @@ Time-stamp, Level-0 delimiter block:
 Embedded `lua << EOF` blocks skip the header — the host file owns it;
 open the block with a Vim script comment above explaining what and why.
 
+## Delimiter Hierarchy
+
+Use the repo's comment-delimiter hierarchy with Lua comment syntax:
+
+```lua
+-- -----------------------------------------------------------------------------
+-- Setup Order
+-- -----------------------------------------------------------------------------
+
+-- --- Naming ---
+local function omw_helper() end
+```
+
+One blank line before the Level-1 opening delimiter, one after the
+closing delimiter; two or more consecutive blank lines are prohibited;
+no trailing whitespace.
+
 ## Indentation
 
 2 spaces. No tabs.
+
+## Line Length
+
+120 characters soft limit. URLs and long string literals that cannot be
+wrapped are exempt.
+
+## Comments
+
+`--` comments, explain WHY not WHAT, on their own line. No trailing
+comments after statements.
 
 ## Naming
 
@@ -55,21 +82,47 @@ local ok, _ = pcall(require, "optional_module")
 Never swallow errors silently: pair `pcall` with a fallback or a
 deliberate no-op comment explaining why silence is correct.
 
-## Comments
-
-`--` comments, explain WHY not WHAT, on their own line. No trailing
-comments after statements.
-
 ## Strings and Tables
 
 Double quotes for strings (matches the Neovim/Yazi ecosystem). Trailing
 commas are allowed in multiline tables (Lua permits them; they keep
 diffs clean). Single-line tables stay on one line.
 
-## Blank Lines
+## Anti-Patterns
 
-One blank line between logical steps; never two consecutive blank
-lines; no trailing whitespace.
+### Don't: Unprefixed Globals
+
+```lua
+-- WRONG — resolvable from anywhere, collides with plugins
+function telescope_live_grep_word() end
+
+-- CORRECT — namespaced under the file's prefix
+function _G.vimrc#telescope_live_grep_word() end
+```
+
+### Don't: End-of-Line Comments
+
+```lua
+-- WRONG
+local ratio = {1, 3, 4}  -- preview widest
+
+-- CORRECT
+-- Preview widest
+local ratio = {1, 3, 4}
+```
+
+### Don't: Silent pcall
+
+```lua
+-- WRONG — failure invisible, debugging becomes guesswork
+pcall(require, "optional_module")
+
+-- CORRECT — degrade deliberately, with a comment saying why
+local ok, _ = pcall(require, "optional_module")
+if not ok then
+  return  -- optional dependency; the config works without it
+end
+```
 
 ## Yazi init.lua
 
@@ -97,6 +150,18 @@ syntaxes; change both sides together.
 
 Keep blocks short and single-purpose: one `lua << EOF` block per
 concern.
+
+## Security
+
+Never hardcode tokens or keys in Lua — read them from the environment
+(`os.getenv`) or the machine-local layers (`99-local.zsh`,
+`config.local`). Theme color constants are not secrets.
+
+## References
+
+1. [Lua 5.1 Manual](https://www.lua.org/manual/5.1/) (LuaJIT baseline)
+2. [Neovim Lua Guide](https://neovim.io/doc/user/lua-guide.html)
+3. [Yazi Plugin Docs](https://yazi-rs.github.io/docs/plugins/overview/)
 
 ## Validation
 
