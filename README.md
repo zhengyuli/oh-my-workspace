@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/Platform-macOS-lightgrey.svg)]()
 [![Shell: Zsh](https://img.shields.io/badge/Shell-Zsh-green.svg)]()
-[![Tests: 336](https://img.shields.io/badge/Tests-336%20passing-brightgreen.svg)]()
+[![Tests: 347](https://img.shields.io/badge/Tests-347%20passing-brightgreen.svg)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)]()
 
 ## Quick Start
@@ -495,7 +495,7 @@ The repository includes a comprehensive [BATS](https://github.com/bats-core/bats
 ### Running Tests
 
 ```bash
-# Run the full test suite (336 tests)
+# Run the full test suite (347 tests)
 bats tests/
 
 # Run tests for a specific module
@@ -531,7 +531,30 @@ Tests use BATS as the orchestrator with zsh subprocesses for zsh-specific module
 | `zsh-70-tools.bats` | 18 | `70-tools.zsh` (tool integrations, git wrapper) |
 | `zsh-functions.bats` | 5 | `functions/` (brew-upgrade, jsonpp) |
 | `darwin-defaults.bats` | 8 | `platform/darwin/defaults.sh` (macOS prefs) |
-| `config-validation.bats` | 22 | All config files (TOML, YAML, git, ghostty, bat, tmux, shell syntax) |
+| `config-validation.bats` | 28 | All config files (TOML, YAML, git, ghostty, bat, tmux, editors, shell syntax) |
+| `style.bats` | 5 | `bin/style-check` gate self-tests (clean tree, seeded fixtures, hook install) |
+
+### Style Gate
+
+Mechanical convention subset (headers, delimiter structure, blank lines,
+end-of-line comments, trailing whitespace) is enforced by `bin/style-check`
+and self-tested by `tests/style.bats`:
+
+```bash
+# Check all tracked TOML files
+bin/style-check
+
+# Install the pre-commit hook (style gate + .elc guard) — once per clone
+bin/install-hooks
+```
+
+The conventions themselves live in `docs/rules/`; see AGENTS.md for the hub.
+
+### Repository Tooling and Docs Layout
+
+- `bin/` — repo maintenance tooling (`style-check`, `hooks/`, `install-hooks`)
+- `docs/rules/` — agent-neutral convention library (tracked); `docs/superpowers/` = AI-session archives (gitignored)
+- `specs/` — Spec Kit feature artifacts (spec/plan/tasks per feature). Durable knowledge → `docs/`; per-feature process artifacts → `specs/`
 
 ### Writing New Tests
 

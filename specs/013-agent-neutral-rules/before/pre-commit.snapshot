@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# =============================================================================
+# Pre-Commit Hook - .elc Detection and Validation
+#
+# Location: .git/hooks/pre-commit
+# Usage:    Automatically triggered before git commit
+#
+# Checks:
+# - Blocks commits with staged .elc files
+# - Warns when emacs/ changes are committed with stale .elc in stow target
+# =============================================================================
+
+set -euo pipefail
+
+# Block staged .elc files
+_block_elc_files() {
+    local -r staged_elc=$(git diff --cached --name-only | grep '\.elc$' || true)
+
+    if [[ -n "$staged_elc" ]]; then
+        printf 'error: staged .elc files detected\n' >&2
+        printf '\nStaged .elc files:\n' >&2
+        printf '%s\n' "$staged_elc" >&2
+        printf '\n.elc files should not be committed. Remove them:\n' >&2
+        printf '  git reset HEAD <file.elc>\n' >&2
+        printf '  find emacs/ -name "*.elc" -delete\n' >&2
+        return 1
+    fi
+}
+
+# Warn on stale .elc in stow target
+_warn_stale_elc() {
+    # Check if emacs/ .el files are being committed
+    local -r staged_el=$(git diff --cached --name-only | grep '^emacs/.*\.el$' || true)
+
+    if [[ -n "$staged_el" ]]; then
+        # Check for stale .elc in stow target
+        local -r stale=$(find "${HOME}/.config/emacs" -name '*.elc' 2>/dev/null | head -5 || true)
+
+        if [[ -n "$stale" ]]; then
+            printf 'warning: stale .elc files in ~/.config/emacs/\n' >&2
+            printf '\nStale .elc files found:\n' >&2
+            printf '%s\n' "$stale" >&2
+            if [[ $(wc -l <<< "$stale") -ge 5 ]]; then
+                printf '  ... (showing first 5)\n' >&2
+            fi
+            printf '\nThese .elc files may be out of sync with the .el source being committed.\n' >&2
+            printf 'Clean them before proceeding:\n' >&2
+            printf '  find ~/.config/emacs/ -name "*.elc" -delete\n\n' >&2
+        fi
+    fi
+}
+
+# Main
+printf 'Running pre-commit checks...\n\n'
+
+_block_elc_files
+_warn_stale_elc
+
+printf 'Pre-commit checks passed.\n'

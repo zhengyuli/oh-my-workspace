@@ -112,7 +112,7 @@ Test anchors (indirect only): `tests/zsh-00-env.bats:11-18` (EDITOR/VISUAL), `:1
 4. **`cask "zed"` is installed but unconfigured** — no `editor/zed` package exists.
 5. **No org-mode configuration and no Emacs tree-sitter exist anywhere** — FR-015 forbids claiming them; the dashboard "agenda" item uses the built-in agenda only.
 6. **`gr` semantics differ per buffer** (telescope live-grep in non-LSP buffers; xref references in LSP buffers) and visual-mode `gra` is sacrificed by deleting nvim 0.11 defaults.
-7. **`.claude/rules/vimrc.md` says "no plugin manager by design"** — accurate only for Vim; Neovim uses lazy.nvim in the same file. The rule statement should be scoped.
+7. **`docs/rules/vimrc.md` (superseded by 013 — was `.claude/rules/vimrc.md`) says "no plugin manager by design"** — accurate only for Vim; Neovim uses lazy.nvim in the same file. The rule statement should be scoped.
 8. **claude-code-ide is pinned to `:rev :newest`** via git `:vc` because it is not on ELPA/MELPA; future candidates (copilot/gptel/aider/ellama) are comments, not implemented.
 9. **Emacs consult `C-s`/`C-r` replace isearch** — the spec does not claim isearch behavior.
 10. **README example `./setup.sh install zsh git vim`** uses the fallback-editor selector; neovim is the actual EDITOR target.
