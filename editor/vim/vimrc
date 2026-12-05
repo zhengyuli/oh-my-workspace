@@ -611,7 +611,7 @@ if has('nvim')
   -- Defined at top level (not inside lazy config) so it works even before
   -- telescope.nvim is lazy-loaded. Explicit lazy.load ensures the plugin
   -- and its builtin module are available when called.
-  _G.telescope_live_grep_word = function()
+  _G.vimrc_telescope_live_grep_word = function()
     require("lazy").load({ plugins = { "telescope.nvim" } })
     local word = vim.fn.expand("<cword>")
     if word == "" then return end
@@ -743,7 +743,7 @@ EOF
 
   " Replace grep-based FindReferences with telescope (LSP overrides gr
   " via LspAttach, so this only fires in non-LSP buffers)
-  nnoremap <silent> gr :call v:lua.telescope_live_grep_word()<CR>
+  nnoremap <silent> gr :call v:lua.vimrc_telescope_live_grep_word()<CR>
 
 endif
 

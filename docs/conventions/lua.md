@@ -62,13 +62,17 @@ comments after statements.
 snake_case for variables and functions. Prefer `local`; avoid leaking
 into globals. A global is only allowed when a mapping or autocmd must
 resolve it by name (Neovim embedded blocks): prefix it with the file's
-namespace — `_G.omw_*` or `_G.vimrc#*` — never an unprefixed `_G` name.
+namespace using Lua-legal identifiers — `_G.omw_*` or
+`_G.vimrc_*` — never an unprefixed `_G` name. (Vim script's `#`
+separator is invalid in Lua identifiers; use underscores.)
 
 ## Requires
 
-`require` calls at the top of the file (or the top of the block), in
-dependency order. In embedded blocks, keep the require adjacent to the
-code that uses it.
+`require` calls in dependency order. In embedded blocks, keep the
+require adjacent to the code that uses it. In standalone files, either
+hoist all requires to the top, or — when each require is paired 1:1
+with its setup call (the yazi init.lua pattern) — colocate the require
+with its section; do not mix both styles in one file.
 
 ## Error Handling
 
@@ -97,7 +101,7 @@ diffs clean). Single-line tables stay on one line.
 function telescope_live_grep_word() end
 
 -- CORRECT — namespaced under the file's prefix
-function _G.vimrc#telescope_live_grep_word() end
+function _G.vimrc_telescope_live_grep_word() end
 ```
 
 ### Don't: End-of-Line Comments

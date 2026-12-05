@@ -233,7 +233,7 @@ statusline shows empty string when absent).
 The embedded Neovim half of the vimrc follows these additional rules:
 
 - **Embedded Lua naming**: global Lua functions exposed for mappings or
-  autocmds MUST be prefixed (`_G.vimrc#telescope_live_grep_word` or an
+  autocmds MUST be prefixed (`_G.vimrc_telescope_live_grep_word` or an
   `omw_` prefix) — never an unprefixed `_G` name; the prefix namespace
   mirrors the Vim script `s:` discipline.
 - **Security**: `set nomodeline` is a stated requirement (modelines are
