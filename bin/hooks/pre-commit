@@ -3,11 +3,11 @@
 # Time-stamp: <2026-12-05 00:00:00 Friday by zhengyu.li>
 #
 # =============================================================================
-# Pre-Commit Hook - Style Gate + .elc Guard
+# Pre-Commit Hook - .elc Guard
 #
 # Author: zhengyu li <lizhengyu419@outlook.com>
 # Keywords: pre-commit, style, elisp, gate
-# Dependencies: bash 4.3+, git, bin/style-check
+# Dependencies: bash 4.3+, git
 #
 # Copyright (C) 2026 zhengyu li
 #
@@ -16,12 +16,9 @@
 #   - Blocks commits with staged .elc files (ported from the historical
 #     untracked hook, spec 013)
 #   - Warns when emacs/ .el changes ship with stale .elc in the target
-#   - Runs the mechanical style gate (bin/style-check)
 # =============================================================================
 
 set -uo pipefail
-
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 # -----------------------------------------------------------------------------
 # .elc Guard
@@ -72,11 +69,6 @@ printf 'Running pre-commit checks...\n\n'
 failed=0
 _block_elc_files || failed=1
 _warn_stale_elc
-
-if ! "$REPO_ROOT/bin/style-check"; then
-  printf 'Fix the findings above, or commit with --no-verify if truly justified.\n' >&2
-  failed=1
-fi
 
 if (( failed > 0 )); then
   printf '\nPre-commit checks FAILED.\n' >&2

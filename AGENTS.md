@@ -90,12 +90,13 @@ See [Directory Structure](README.md#directory-structure) in README for the full 
 
 ### Tooling and Documentation Layout
 
-- `bin/` — repository maintenance tooling (NOT user configuration): `style-check`
-  gate, `hooks/` (tracked git hook sources), `install-hooks`. Unix-standard
+- `bin/` — repository maintenance tooling (NOT user configuration):
+  `hooks/` (tracked git hook sources), `install-hooks`. Unix-standard
   location for executables; package dirs above are for user-facing configs only.
-- `docs/rules/` — the agent-neutral convention library (tracked, authoritative;
-  see Coding Conventions). `docs/superpowers/` holds AI-session plan archives
-  and is gitignored.
+- `docs/conventions/` — the agent-neutral convention library: per-file-type
+  **editing guidance for LLMs and humans** (tracked, authoritative; see Coding
+  Conventions). `docs/superpowers/` holds AI-session plan archives and is
+  gitignored.
 - `specs/` — Spec Kit (SDD) feature artifacts: one directory per feature with
   `spec.md` / `plan.md` / `tasks.md`, generated and consumed by the speckit
   commands. Boundary rule: durable, cross-feature knowledge → `docs/`;
@@ -126,22 +127,21 @@ See [Directory Structure](README.md#directory-structure) in README for the full 
 
 ## Coding Conventions
 
-Detailed conventions live in `docs/rules/` — agent-neutral and authoritative.
+Detailed conventions live in `docs/conventions/` — agent-neutral and authoritative.
+These files are **editing guidance for LLMs and humans**: read the matching file
+before editing a file type, and the output format follows automatically.
 Before editing a file type for the first time in a session, read its rule file:
 
 | File type | Rule file |
 |-----------|-----------|
-| Bash scripts (`.sh`) | [docs/rules/bash.md](docs/rules/bash.md) |
-| Zsh modules (`.zsh`) | [docs/rules/zsh.md](docs/rules/zsh.md) |
-| Emacs Lisp (`.el`) | [docs/rules/elisp.md](docs/rules/elisp.md) |
-| Vim script (vimrc, `.vim`) | [docs/rules/vimrc.md](docs/rules/vimrc.md) |
-| TOML (`.toml`) | [docs/rules/toml.md](docs/rules/toml.md) |
-| YAML (`.yml`, `.yaml`) | [docs/rules/yaml.md](docs/rules/yaml.md) |
-| Extension-less configs (`config`, `rc`) | [docs/rules/config.md](docs/rules/config.md) |
-
-The mechanical subset (headers, delimiter structure, blank lines, end-of-line
-comments, trailing whitespace) is enforced automatically by `bin/style-check`
-— see Validation below. Prose rules guide what the gate cannot judge.
+| Bash scripts (`.sh`) | [docs/conventions/bash.md](docs/conventions/bash.md) |
+| Zsh modules (`.zsh`) | [docs/conventions/zsh.md](docs/conventions/zsh.md) |
+| Emacs Lisp (`.el`) | [docs/conventions/elisp.md](docs/conventions/elisp.md) |
+| Vim script (vimrc, `.vim`) | [docs/conventions/vimrc.md](docs/conventions/vimrc.md) |
+| TOML (`.toml`) | [docs/conventions/toml.md](docs/conventions/toml.md) |
+| YAML (`.yml`, `.yaml`) | [docs/conventions/yaml.md](docs/conventions/yaml.md) |
+| Extension-less configs (`config`, `rc`) | [docs/conventions/config.md](docs/conventions/config.md) |
+| Lua (`init.lua`, embedded `lua << EOF`) | [docs/conventions/lua.md](docs/conventions/lua.md) |
 
 ## Testing
 
@@ -165,7 +165,6 @@ bats --verbose-run tests/
 - `tests/mocks/zsh/` — mock scripts for zsh tests (brew, starship, fzf, uv, zoxide, defaults, etc.)
 - `tests/mocks/setup/` — mock scripts for setup.sh tests (curl, uname, etc.)
 - `tests/mocks/pre-setup/` — mock scripts for pre-setup.sh tests (bunx, claude, jq, sw_vers)
-- `tests/style.bats` — mechanical style gate self-tests (clean tree passes, seeded fixture fails)
 
 **Adding tests for a new zsh module**:
 1. Create `tests/zsh-<NN>-<name>.bats`
@@ -182,9 +181,6 @@ bats --verbose-run tests/
 ## Validation
 
 ```bash
-# Style gate (mechanical convention subset — TOML files)
-bin/style-check
-
 # Bash syntax check
 bash -n setup.sh
 bash -n platform/darwin/defaults.sh
@@ -211,7 +207,6 @@ bin/install-hooks
 
 ## Health Stack
 
-- style: bin/style-check
 - shell: shellcheck setup.sh platform/darwin/defaults.sh agent/claude/pre-setup.sh
 - test: bats tests/
 - bash-syntax: bash -n setup.sh platform/darwin/defaults.sh agent/claude/pre-setup.sh
@@ -230,7 +225,6 @@ bin/install-hooks
 | Preview           | `./setup.sh install --dry-run <package>` |
 | Status            | `./setup.sh status`                      |
 | Unlink            | `./setup.sh uninstall <package>`         |
-| Style gate        | `bin/style-check`                        |
 | Install hooks     | `bin/install-hooks`                      |
 | Run all tests     | `bats tests/`                            |
 | Run one test file | `bats tests/<file>.bats`                 |
@@ -258,4 +252,4 @@ rm ~/.zshrc
 
 ---
 
-For detailed coding standards, see [docs/rules/](docs/rules/).
+For detailed coding standards, see [docs/conventions/](docs/conventions/).

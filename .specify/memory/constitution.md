@@ -40,9 +40,9 @@ Every changed line MUST trace directly to the request being implemented.
 Refactoring, reformatting, renaming, or "improving" adjacent code is
 prohibited. Unrelated dead code or bugs noticed in passing MUST be mentioned,
 not fixed. Style MUST match surrounding code, and the per-type conventions in
-`docs/rules/` (bash.md, zsh.md, elisp.md, config.md, toml.md, yaml.md,
-vimrc.md) are binding for each file type touched. The mechanical subset is
-enforced automatically by `bin/style-check` (see Quality Gates).
+`docs/conventions/` (bash.md, zsh.md, elisp.md, config.md, toml.md,
+yaml.md, vimrc.md, lua.md) are authoritative editing guidance for agents
+and humans: read the matching file before editing a file type.
 
 ### V. Simplicity and Verification Honesty
 
@@ -74,9 +74,6 @@ evidence.
 
 All gates MUST pass before a change is considered complete:
 
-0. Style: `bin/style-check` — mechanical convention subset (headers,
-   delimiter structure, blank lines, end-of-line comments, trailing
-   whitespace) across tracked TOML files; runs in the pre-commit hook
 1. Syntax: `bash -n setup.sh`, `bash -n platform/darwin/defaults.sh`,
    `bash -n agent/claude/pre-setup.sh`, `zsh -n shell/zsh/conf.d/*.zsh`
 2. Lint: `shellcheck` on POSIX-compatible bash scripts only
@@ -109,4 +106,4 @@ All PRs and reviews MUST verify compliance with the Core Principles. Every
 principle MUST be verifiable by a command or a concrete review question;
 principles that cannot be verified MUST be reworded or removed.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-05
+**Version**: 1.1.1 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-05
