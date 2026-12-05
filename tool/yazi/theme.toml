@@ -21,28 +21,42 @@
 #   2. https://github.com/yazi-rs/flavors
 # =============================================================================
 
-# -----------------------------------------------------------------------------
 # Flavor
 # -----------------------------------------------------------------------------
 
 [flavor]
 dark = "catppuccin-mocha"
+# v26.8.15 added automatic dark/light theme switching (#4196): without a
+# light flavor, a light-mode detection falls back to the built-in default
+# palette. Pin both modes to the same dark flavor — this workspace is
+# dark-first (Dracula/Catppuccin across ghostty/bat/lazygit/tmux).
+light = "catppuccin-mocha"
 
+# Help
 # -----------------------------------------------------------------------------
+
+# Override the flavor's help palette: the pinned flavor (rev 9511cb0) still
+# uses keys removed in v26.8.15 (`on`→`chord`, `run`→`action`, `footer`
+# removed — changelog #4074) and upstream flavors have not adapted yet, so
+# the command palette falls back to defaults. Overriding here (tracked) is
+# durable across `ya pkg` reinstalls; the vendored flavor is untracked.
+[help]
+chord   = { fg = "#94e2d5" }
+action  = { fg = "#f5c2e7" }
+hovered = { reversed = true, bold = true }
+
 # Manager
 # -----------------------------------------------------------------------------
 
 [mgr]
 border_style = { fg = "#45475a" }
 
-# -----------------------------------------------------------------------------
 # Indicator
 # -----------------------------------------------------------------------------
 
 [indicator]
 preview = { fg = "#89b4fa" }
 
-# -----------------------------------------------------------------------------
 # Status
 # -----------------------------------------------------------------------------
 

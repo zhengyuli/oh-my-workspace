@@ -87,6 +87,23 @@ with open(sys.argv[1], 'rb') as f:
   (( status == 0 ))
 }
 
+@test "yazi theme [help] has no removed keys" {
+  # yazi v26.8.15 superseded `on` with `chord`, `run` with `action`, and
+  # removed `footer` from theme.toml's [help] section (changelog #4074).
+  # The [help] override lives in the tracked theme.toml (spec 012): the
+  # vendored flavor is untracked and still ships the removed keys.
+  run python3 -c "
+import tomllib, sys
+with open(sys.argv[1], 'rb') as f:
+    help_section = tomllib.load(f).get('help', {})
+removed = {'on', 'run', 'desc', 'footer'}
+stale = removed & set(help_section)
+if stale:
+    sys.exit(f'stale [help] keys: {sorted(stale)}')
+" "${REPO_ROOT}/tool/yazi/theme.toml"
+  (( status == 0 ))
+}
+
 # ---------------------------------------------------------------------------
 # YAML Files
 # ---------------------------------------------------------------------------
