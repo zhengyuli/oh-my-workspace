@@ -1,11 +1,3 @@
----
-paths:
-  - "**/git/config"
-  - "**/ripgrep/rc"
-  - "**/ghostty/config"
-  - "**/bat/config"
-  - "**/tmux/tmux.conf"
----
 
 # Configuration Files (No Extension)
 
@@ -18,6 +10,12 @@ respective rules.
 
 **Out of scope**: `ssh_config` (has its own syntax quirks), `.editorconfig`
 (key-value but different semantics), binary configs.
+
+## Scope
+
+Applies to extension-less configuration files linked from this repo:
+`tool/git/config` (and `ignore`), `tool/ripgrep/rc`, `terminal/ghostty/config`,
+`tool/bat/config`, and `tool/tmux/tmux.conf`.
 
 ## XDG Path Mapping
 

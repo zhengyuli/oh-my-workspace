@@ -1,11 +1,7 @@
----
-paths:
-  - "editor/vim/**"
----
 
 # Vim Script Configuration Files
 
-This rule covers `editor/vim/vimrc`, which serves **both** editors: the
+This document covers `editor/vim/vimrc`, which serves **both** editors: the
 Vim script half is the lightweight fallback; the Neovim half (lazy.nvim,
 built-in LSP, embedded `lua << EOF`) follows the Vim script rules for
 shared structure plus the Neovim section below for Lua-specific rules.
@@ -15,6 +11,11 @@ Standards for Vim configuration files (vimrc, .vim).
 References: [Google Vimscript Style Guide](https://google.github.io/styleguide/vimscriptguide.xml),
 [vim-galore](https://github.com/mhinz/vim-galore),
 [Vim Options](https://vimdoc.sourceforge.net/htmldoc/options.html).
+
+## Scope
+
+Applies to `editor/vim/vimrc` — one file serving both editors (Vim script
+fallback + Neovim via lazy.nvim, built-in LSP, and embedded Lua blocks).
 
 ## File Header
 

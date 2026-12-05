@@ -1,11 +1,12 @@
----
-paths:
-  - "editor/emacs/**/*.el"
----
 
 # Emacs Lisp Conventions
 
 Coding standards for Emacs Lisp in oh-my-workspace.
+
+## Scope
+
+Applies to all Emacs Lisp in `editor/emacs/`: `early-init.el`, `init.el`,
+and every module under `lisp/` (including `site-packages/`).
 
 ## File Header
 

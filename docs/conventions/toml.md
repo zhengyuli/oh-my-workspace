@@ -1,13 +1,13 @@
----
-paths:
-  - "tool/starship/**/*.toml"
-  - "tool/yazi/**/*.toml"
-  - "prog-lang/**/*.toml"
----
 
 # TOML Configuration Files
 
 Standards for TOML configuration files (starship, uv, bun, yazi, etc.).
+
+## Scope
+
+Applies to all tracked TOML files: `tool/starship/starship.toml`,
+`tool/yazi/{yazi,keymap,theme}.toml`, `prog-lang/python/uv/uv.toml`,
+and `prog-lang/typescript/bun/bunfig.toml`.
 
 ## File Header
 

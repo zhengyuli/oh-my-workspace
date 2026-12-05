@@ -131,14 +131,14 @@ Before editing a file type for the first time in a session, read its rule file:
 
 | File type | Rule file |
 |-----------|-----------|
-| Bash scripts (`.sh`) | [docs/conventions/bash.md](docs/conventions/bash.md) |
-| Zsh modules (`.zsh`) | [docs/conventions/zsh.md](docs/conventions/zsh.md) |
+| Bash scripts (`.sh`, `.bats`) | [docs/conventions/bash.md](docs/conventions/bash.md) |
+| Zsh (`.zsh`, zshenv/zshrc/zprofile, `functions/`) | [docs/conventions/zsh.md](docs/conventions/zsh.md) |
 | Emacs Lisp (`.el`) | [docs/conventions/elisp.md](docs/conventions/elisp.md) |
-| Vim script (vimrc, `.vim`) | [docs/conventions/vimrc.md](docs/conventions/vimrc.md) |
+| Vim script + Neovim (vimrc, `.vim`) | [docs/conventions/vimrc.md](docs/conventions/vimrc.md) |
 | TOML (`.toml`) | [docs/conventions/toml.md](docs/conventions/toml.md) |
 | YAML (`.yml`, `.yaml`) | [docs/conventions/yaml.md](docs/conventions/yaml.md) |
 | Extension-less configs (`config`, `rc`) | [docs/conventions/config.md](docs/conventions/config.md) |
-| Lua (`init.lua`, embedded `lua << EOF`) | [docs/conventions/lua.md](docs/conventions/lua.md) |
+| Lua (yazi `init.lua`, embedded `lua << EOF`) | [docs/conventions/lua.md](docs/conventions/lua.md) |
 
 ## Testing
 

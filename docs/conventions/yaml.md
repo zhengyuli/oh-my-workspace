@@ -1,12 +1,12 @@
----
-paths:
-  - "tool/**/*.yml"
-  - "tool/**/*.yaml"
----
 
 # YAML Configuration Files
 
 Standards for YAML configuration files (lazygit, GitHub Actions, etc.).
+
+## Scope
+
+Applies to YAML in the repository: `tool/lazygit/config.yml` (the only
+tracked YAML today).
 
 ## File Header
 

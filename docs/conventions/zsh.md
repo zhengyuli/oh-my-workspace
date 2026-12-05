@@ -1,11 +1,13 @@
----
-paths:
-  - "shell/zsh/**"
----
 
 # Zsh Conventions
 
 Zsh-specific features and conventions.
+
+## Scope
+
+Applies to the zsh configuration: `shell/zsh/zshenv`, `zshrc`,
+`zprofile`, every module in `shell/zsh/conf.d/` (NN-name.zsh), and the
+autoloaded functions in `shell/zsh/functions/`.
 
 ## File Header
 
