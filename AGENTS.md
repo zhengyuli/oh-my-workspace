@@ -90,9 +90,6 @@ See [Directory Structure](README.md#directory-structure) in README for the full 
 
 ### Tooling and Documentation Layout
 
-- `bin/` — repository maintenance tooling (NOT user configuration):
-  `hooks/` (tracked git hook sources), `install-hooks`. Unix-standard
-  location for executables; package dirs above are for user-facing configs only.
 - `docs/conventions/` — the agent-neutral convention library: per-file-type
   **editing guidance for LLMs and humans** (tracked, authoritative; see Coding
   Conventions). `docs/superpowers/` holds AI-session plan archives and is
@@ -199,12 +196,6 @@ ghostty +validate-config
 git config --list --show-origin
 ```
 
-Install the pre-commit hook once per clone so the gate runs before every commit:
-
-```bash
-bin/install-hooks
-```
-
 ## Health Stack
 
 - shell: shellcheck setup.sh platform/darwin/defaults.sh agent/claude/pre-setup.sh
@@ -225,7 +216,6 @@ bin/install-hooks
 | Preview           | `./setup.sh install --dry-run <package>` |
 | Status            | `./setup.sh status`                      |
 | Unlink            | `./setup.sh uninstall <package>`         |
-| Install hooks     | `bin/install-hooks`                      |
 | Run all tests     | `bats tests/`                            |
 | Run one test file | `bats tests/<file>.bats`                 |
 

@@ -533,19 +533,13 @@ Tests use BATS as the orchestrator with zsh subprocesses for zsh-specific module
 | `darwin-defaults.bats` | 8 | `platform/darwin/defaults.sh` (macOS prefs) |
 | `config-validation.bats` | 28 | All config files (TOML, YAML, git, ghostty, bat, tmux, editors, shell syntax) |
 
-### Conventions and Hooks
+### Conventions
 
 Per-file-type conventions live in `docs/conventions/` — editing guidance
-for LLMs and humans (see AGENTS.md for the file-type mapping table). The
-pre-commit hook (`.elc` guard) is installed once per clone:
-
-```bash
-bin/install-hooks
-```
+for LLMs and humans (see AGENTS.md for the file-type mapping table).
 
 ### Repository Tooling and Docs Layout
 
-- `bin/` — repo maintenance tooling (`hooks/`, `install-hooks`)
 - `docs/conventions/` — agent-neutral editing-guidance library (tracked); `docs/superpowers/` = AI-session archives (gitignored)
 - `specs/` — Spec Kit feature artifacts (spec/plan/tasks per feature). Durable knowledge → `docs/`; per-feature process artifacts → `specs/`
 

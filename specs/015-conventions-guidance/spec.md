@@ -11,7 +11,7 @@
 **Test**: grep live files (AGENTS.md/README/CLAUDE.md/docs/conventions/bin) → zero `docs/rules`/`style-check` references; `git ls-files docs/conventions` lists 8 files.
 
 ### US2 - Gate removed, guidance primary (P1)
-`bin/style-check` and `tests/style.bats` are deleted; the pre-commit hook keeps only the .elc guard. Rationale: the user's goal is LLM editing guidance; the gate's TOML-only asymmetry made it a half-measure. Empirical note recorded: 012 showed LLMs still drift (alignment violation despite the rule), so the validity tests in config-validation.bats remain the backstop.
+`bin/style-check` and `tests/style.bats` are deleted. **Revised per user decision (2026-12-05): the entire `bin/` directory is deleted, including the pre-commit hook** — the original untracked .elc guard (backed up at install time) is restored to `.git/hooks/pre-commit`, returning the hook layer to its pre-013 state. Rationale: the user's goal is LLM editing guidance; the gate's TOML-only asymmetry made it a half-measure. Empirical note recorded: 012 showed LLMs still drift (alignment violation despite the rule), so the validity tests in config-validation.bats remain the backstop.
 **Test**: bin/ contains only hooks/ + install-hooks; `bats tests/` green (342); hook runs green.
 
 ### US3 - Lua conventions (P2)
@@ -21,7 +21,7 @@
 ## Requirements
 - FR-001: `docs/rules/` → `docs/conventions/` verbatim (git mv, history preserved); lua.md added.
 - FR-002: AGENTS.md conventions table maps every tracked config type incl. `.lua`, with the LLM-guidance framing.
-- FR-003: bin/style-check + tests/style.bats removed; pre-commit hook retains the .elc guard; README/constitution updated (1.1.1, PATCH: rename + gate removal).
+- FR-003: bin/style-check + tests/style.bats removed; **entire bin/ deleted per user revision** and the original .elc guard hook restored from its backup; README/constitution updated (1.1.1, PATCH: rename + gate removal).
 - FR-004: No other content changes; conventions text unchanged from 014 except the lua.md addition.
 
 ## Evidence & Traceability
@@ -36,5 +36,5 @@ User decisions (2026-12-05): rename to conventions; delete the gate; add lua.md.
 
 ## Success Criteria
 - SC-001: `git ls-files docs/conventions` = 8 files (7 moved + lua.md); zero stale refs in live files.
-- SC-002: bin/ = hooks/ + install-hooks only; `bats tests/` 342/342 green offline.
+- SC-002: bin/ no longer exists; the pre-013 .elc guard hook is back in .git/hooks; `bats tests/` 342/342 green offline.
 - SC-003: Constitution at 1.1.1 documenting the rename and gate removal.
