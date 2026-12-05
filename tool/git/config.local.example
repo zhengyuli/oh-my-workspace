@@ -1,0 +1,21 @@
+# config.local.example — machine-local Git configuration template
+#
+# Copy to config.local (same directory) and fill in your identity:
+#   cp config.local.example config.local
+#
+# config.local is gitignored (**/config.local) and never tracked — the
+# tracked config includes it via:  include.path = ~/.config/git/config.local
+# A missing file is silently ignored, so a fresh clone works without it.
+#
+# The zsh git() wrapper (shell/zsh/conf.d/70-tools.zsh) also redirects
+# `git config --global` writes here automatically.
+
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+
+[user]
+	name = Your Name
+	email = you@example.com

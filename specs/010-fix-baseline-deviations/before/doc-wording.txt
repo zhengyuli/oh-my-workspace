@@ -1,0 +1,33 @@
+
+${_BOLD}Flags:${_RESET}
+  --all      Apply to all packages (install / uninstall)
+  --force    Relink even if already linked (install only).
+             Conflicting files are backed up to *.pre-link-backup.
+             Use after adding new dotfiles to a package dir.
+--- README ---
+415:# 2. Force install — backs up conflicting files to *.pre-link-backup
+416-./setup.sh install --force zsh
+417-
+418-# 3. Review backups if needed
+419:ls ~/.config/zsh*.pre-link-backup
+420-```
+421-
+422-Without `--force`, the installer reports the conflict and skips the package. Use `--dry-run` to preview conflicts before acting.
+--- CLAUDE.md ---
+# Relink after changes
+./setup.sh install --force zsh
+
+# Preview changes
+./setup.sh install --dry-run --all
+
+# Check status
+./setup.sh status
+```
+
+
+```bash
+# Option 1: force relink (backs up to *.pre-link-backup)
+./setup.sh install --force zsh
+
+# Option 2: manual backup and remove
+cp ~/.zshrc ~/.zshrc.bak

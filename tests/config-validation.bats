@@ -110,8 +110,22 @@ with open(sys.argv[1]) as f:
 }
 
 @test "git/config.local is parseable by git" {
+  # config.local is machine-local (gitignored) — absent on fresh clones
+  if [[ ! -f "${REPO_ROOT}/tool/git/config.local" ]]; then
+    skip "config.local not present (machine-local, gitignored)"
+  fi
   run git config --file "${REPO_ROOT}/tool/git/config.local" --list
   (( status == 0 ))
+}
+
+@test "git/config.local.example is parseable by git" {
+  run git config --file "${REPO_ROOT}/tool/git/config.local.example" --list
+  (( status == 0 ))
+}
+
+@test "git/config.local.example contains no real identity" {
+  run grep -E 'name = (zhengyu li)|email = (lizhengyu419@)' "${REPO_ROOT}/tool/git/config.local.example"
+  (( status == 1 ))
 }
 
 @test "git/ignore contains common patterns" {
@@ -175,6 +189,71 @@ with open(sys.argv[1]) as f:
 
 @test "tmux.conf sets Ctrl+A prefix" {
   run grep -F 'prefix C-a' "${REPO_ROOT}/tool/tmux/tmux.conf"
+  (( status == 0 ))
+}
+
+# ---------------------------------------------------------------------------
+# Editor Configs
+# ---------------------------------------------------------------------------
+
+@test "vimrc loads headless in vim" {
+  if ! command -v vim >/dev/null 2>&1; then
+    skip "vim not installed"
+  fi
+  # Hermetic run: isolated HOME/XDG so the test never touches the user's
+  # real viminfo/state (and never depends on it). -es: silent ex mode;
+  # -i NONE: no viminfo; plain-Vim path (no plugin manager) is offline.
+  local tmp_home
+  tmp_home="$(mktemp -d)"
+  run env HOME="${tmp_home}" \
+    XDG_CONFIG_HOME="${tmp_home}/.config" \
+    XDG_DATA_HOME="${tmp_home}/.local/share" \
+    XDG_STATE_HOME="${tmp_home}/.local/state" \
+    vim -Nu "${REPO_ROOT}/editor/vim/vimrc" -n -es -i NONE -U NONE '+qa!'
+  local rc=$status
+  rm -rf "${tmp_home}"
+  (( rc == 0 ))
+}
+
+@test "vimrc loads headless in nvim (offline-guarded)" {
+  if ! command -v nvim >/dev/null 2>&1; then
+    skip "nvim not installed"
+  fi
+  # The vimrc bootstraps lazy.nvim via git clone when missing (editor/vim/vimrc:587),
+  # which would hit the network. Only run when the plugin manager already exists.
+  local nvim_data
+  nvim_data="$(nvim --headless -u NONE -c 'lua io.write(vim.fn.stdpath("data"))' -c 'qa!' 2>/dev/null)"
+  if [[ ! -d "${nvim_data}/lazy/lazy.nvim" ]]; then
+    skip "lazy.nvim not bootstrapped (cloning it would require network)"
+  fi
+  # Isolated XDG state so shada/viminfo is never read or written in the
+  # user's real state dir; config/data stay repo-relative via -u.
+  local tmp_home
+  tmp_home="$(mktemp -d)"
+  run env HOME="${tmp_home}" \
+    XDG_STATE_HOME="${tmp_home}/.local/state" \
+    nvim --headless -u "${REPO_ROOT}/editor/vim/vimrc" '+qa!'
+  local rc=$status
+  rm -rf "${tmp_home}"
+  (( rc == 0 ))
+}
+
+@test "emacs elisp sources pass syntax scan" {
+  if ! command -v emacs >/dev/null 2>&1; then
+    skip "emacs not installed"
+  fi
+  # Sexp scan via tests/editor-syntax-check.el: catches unbalanced parens
+  # and stray quotes without evaluating top-level (require ...) forms,
+  # which byte-compile would do and which fail on machines without the
+  # melpa packages installed. Purely syntactic, fully offline.
+  local -a files=("${REPO_ROOT}/editor/emacs/early-init.el" "${REPO_ROOT}/editor/emacs/init.el")
+  local f
+  while IFS= read -r -d '' f; do
+    files+=("$f")
+  done < <(find "${REPO_ROOT}/editor/emacs/lisp" -name '*.el' -print0)
+  run emacs --batch -Q \
+    -l "${REPO_ROOT}/tests/editor-syntax-check.el" \
+    -f omw-syntax-scan-all "${files[@]}"
   (( status == 0 ))
 }
 

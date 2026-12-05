@@ -406,20 +406,23 @@ Your existing Homebrew packages are safe.
 
 **"Conflict: existing target is not a symlink"**
 
-This means a real file or directory exists where the symlink engine wants to create a link.
+A real file or directory exists where the symlink engine wants to create a link. The engine resolves this automatically on any install (not only `--force`):
+
+- Foreign symlinks are removed (logged as `[warn] Removing foreign symlink`)
+- Real files and foreign directories are backed up to `<target>.pre-link-backup` (suffixes `.1`, `.2`, ... if that name is taken)
 
 ```bash
-# 1. See exactly what conflicts
+# 1. Preview exactly what would be backed up
 ./setup.sh install --dry-run zsh
 
-# 2. Force install — backs up conflicting files to *.pre-link-backup
-./setup.sh install --force zsh
+# 2. Install — conflicting files are backed up automatically
+./setup.sh install zsh
 
 # 3. Review backups if needed
 ls ~/.config/zsh*.pre-link-backup
 ```
 
-Without `--force`, the installer reports the conflict and skips the package. Use `--dry-run` to preview conflicts before acting.
+`--force` is for a different purpose: relinking packages whose symlinks are already correct (e.g. after adding new dotfiles). It does not change backup behavior.
 
 **"Changes not appearing after editing a linked file"**
 

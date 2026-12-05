@@ -105,7 +105,8 @@ Test anchors (indirect only): `tests/zsh-00-env.bats:11-18` (EDITOR/VISUAL), `:1
 
 ## Deviations & Known Gaps *(spec-implementation consistency record)*
 
-1. **Editor configs have zero direct test coverage**: `tests/config-validation.bats` validates every other tool's config but contains no vimrc/elisp validation; link registration for `editor/*` is untested in `tests/setup.bats`. All FR-002..FR-015 are code-verified only.
+1. **Editor configs had zero direct test coverage until 010**: `tests/config-validation.bats` now carries offline vim/nvim/emacs validation (spec 010 US4). **Resolved by 010.** The new tests exposed and fixed two plain-Vim defects (2026-12-04): the treesitter `lua <<` block was unguarded (E319 under vim without +lua; now `has('nvim')`-guarded) and `g:colors_name='Dracula'` made `syntax enable` re-source a nonexistent colors/ file (E185; the hand-rolled theme no longer sets colors_name). Link registration for `editor/*` remains untested in `tests/setup.bats`.
+2. **Known defect, unfixed (2026-12-04)**: vim and nvim share one state file — vimrc sets `viminfofile=$XDG_STATE_HOME/vim/viminfo`, which nvim maps to shadafile (msgpack). Plain vim reads nvim's msgpack as E575 noise and cannot persist viminfo; nvim reads vim's plain text the other way. Candidate follow-up feature (per-editor state files).
 2. **Plain `vim` is never installed** (Brewfile installs `neovim` only) yet the health check requires a `vim` binary — it passes via macOS's `/usr/bin/vim`, not repo provisioning.
 3. **emacs health check may soft-fail**: `emacs-app` cask does not put `emacs` on PATH by default; no repo step links it (mirrors setup-engine deviation 5).
 4. **`cask "zed"` is installed but unconfigured** — no `editor/zed` package exists.

@@ -93,7 +93,9 @@ endif
 " Clear existing highlights before applying theme
 highlight clear
 if exists('syntax_on') | syntax reset | endif
-let g:colors_name = 'Dracula'
+" No g:colors_name: this theme is hand-rolled inline, not a colors/ file.
+" Setting colors_name makes `syntax enable` re-source colors/Dracula.vim,
+" which does not exist (E185). Nothing else consumes colors_name.
 
 " --- Core ---
 hi Normal          guifg=#f8f8f2  guibg=#282a36  gui=NONE
@@ -807,26 +809,32 @@ augroup vimrc
     \ setlocal spell spelllang=en_us textwidth=72 colorcolumn=73
 
   " --- Treesitter ---
-  " Built-in nvim 0.11+ API. Parsers installed by nvim-treesitter plugin
-  " (:TSInstall). Plugin only loads for install commands; highlighting
-  " works via this autocmd without the plugin at runtime.
-  " Ref: https://github.com/nvim-treesitter/nvim-treesitter#main-branch
-  "
-  " Register filetype → parser aliases where vim's filetype name differs
-  " from treesitter parser name:
-  "   *.tex → filetype 'tex'/'plaintex', parser 'latex'
-  "   *.sh  → filetype 'sh', parser 'bash'
-  lua << EOF
+  " Treesitter is Neovim-only: the aliases, highlighting autocmd, and the
+  " markdown regex-syntax disable below are all meaningless in plain Vim
+  " (vim 9 has no +lua, so `lua <<` would raise E319 on every FileType).
+  " Plain Vim keeps default regex syntax for all filetypes.
+  if has('nvim')
+    " Built-in nvim 0.11+ API. Parsers installed by nvim-treesitter plugin
+    " (:TSInstall). Plugin only loads for install commands; highlighting
+    " works via this autocmd without the plugin at runtime.
+    " Ref: https://github.com/nvim-treesitter/nvim-treesitter#main-branch
+    "
+    " Register filetype → parser aliases where vim's filetype name differs
+    " from treesitter parser name:
+    "   *.tex → filetype 'tex'/'plaintex', parser 'latex'
+    "   *.sh  → filetype 'sh', parser 'bash'
+    lua << EOF
 vim.treesitter.language.register('latex', {'tex', 'plaintex', 'latex'})
 vim.treesitter.language.register('bash', {'sh', 'bash'})
 EOF
-  autocmd FileType markdown,html,yaml,tex,plaintex,latex,python,go,rust,sh,bash,json,toml,css,javascript,typescript
-    \ lua vim.treesitter.start()
+    autocmd FileType markdown,html,yaml,tex,plaintex,latex,python,go,rust,sh,bash,json,toml,css,javascript,typescript
+      \ lua vim.treesitter.start()
 
-  " --- Markdown Regex Syntax ---
-  " Disable regex syntax (markdown.vim 676ms + html.vim 477ms chain).
-  " Treesitter highlighting enabled by FileType autocmd above.
-  " ftplugin/markdown.vim still loads (folds, conceal settings intact).
-  autocmd FileType markdown setlocal syntax=
+    " --- Markdown Regex Syntax ---
+    " Disable regex syntax (markdown.vim 676ms + html.vim 477ms chain).
+    " Treesitter highlighting enabled by FileType autocmd above.
+    " ftplugin/markdown.vim still loads (folds, conceal settings intact).
+    autocmd FileType markdown setlocal syntax=
+  endif
 
 augroup END

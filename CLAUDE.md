@@ -188,11 +188,11 @@ Detailed conventions in `.claude/rules/`:
 
 **Link conflict: file already exists**
 
-The symlink engine refuses to overwrite an existing real file. Use `--force` to back it up automatically, or remove it manually:
+The symlink engine backs up any conflicting destination (real file, dir, or foreign symlink) to `*.pre-link-backup` automatically — on any install, not only `--force`. `--force` relinks already-correct symlinks (e.g. after adding new dotfiles):
 
 ```bash
-# Option 1: force relink (backs up to *.pre-link-backup)
-./setup.sh install --force zsh
+# Option 1: install (backs up conflicts to *.pre-link-backup)
+./setup.sh install zsh
 
 # Option 2: manual backup and remove
 cp ~/.zshrc ~/.zshrc.bak

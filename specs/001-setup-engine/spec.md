@@ -154,7 +154,7 @@ Test anchors (`tests/setup.bats`, 79 tests): package resolution (10–77), is_li
 
 ## Deviations & Known Gaps *(spec-implementation consistency record)*
 
-1. **Backup is not force-only**: help text and README associate `*.pre-link-backup` with `--force`, but conflict resolution (and thus backup) runs for any destination that exists, force or not (setup.sh:759-765). The behavior documented in FR-006 is the implemented one.
+1. **Backup is not force-only**: help text and README associate `*.pre-link-backup` with `--force`, but conflict resolution (and thus backup) runs for any destination that exists, force or not (setup.sh:759-765). The behavior documented in FR-006 is the implemented one. **Resolved by 010** (spec 010-fix-baseline-deviations US3: setup.sh help, README, CLAUDE.md reworded to the unconditional-conflict behavior).
 2. **XDG targets are `$HOME`-anchored**: the engine never reads `XDG_CONFIG_HOME`; all targets are hardcoded `$HOME/.config/...` (setup.sh:555-609). `$HOME` override is the supported isolation mechanism. (Constitution Principle I applies to config contents, not the engine's targets.)
 3. **Prerequisites run before package validation**: `install bogus-pkg` performs real prerequisite checks before failing with "No valid packages specified" (setup.sh:1260 vs 1301).
 4. **`brew bundle` can never fail the install** (FR-012 as implemented: always returns 0, warnings only); no test covers the bundle-failure warning path.

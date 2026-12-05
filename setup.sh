@@ -1440,7 +1440,9 @@ ${_BOLD}Commands:${_RESET}
 ${_BOLD}Flags:${_RESET}
   --all      Apply to all packages (install / uninstall)
   --force    Relink even if already linked (install only).
-             Conflicting files are backed up to *.pre-link-backup.
+             Any conflicting destination (real file, dir, or foreign
+             symlink) is backed up to *.pre-link-backup automatically —
+             with or without --force.
              Use after adding new dotfiles to a package dir.
   --dry-run  Preview changes; brew bundle is skipped, nothing is linked/unlinked
 

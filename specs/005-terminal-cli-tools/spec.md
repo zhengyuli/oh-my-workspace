@@ -101,7 +101,7 @@ Test anchors (`tests/config-validation.bats`): starship TOML (:10-17), yazi×4 +
 
 ## Deviations & Known Gaps *(spec-implementation consistency record)*
 
-1. **`tool/git/config.local` is tracked and contains real identity** (`zhengyu li` / `lizhengyu419@outlook.com`, config.local:8-9) while the tracked config header says identity is "intentionally omitted" and the zsh wrapper comments call config.local "machine-specific, not tracked" (`70-tools.zsh:169-170`). The wrapper would redirect `git config --global user.*` writes onto this tracked file. Inconsistent by the repo's own convention — flagged, not resolved here.
+1. **~~`tool/git/config.local` is tracked and contains real identity~~ CORRECTED (2026-12-04)**: verification against git history (`git log --all`, `git ls-tree master`) shows `config.local` was **never tracked** — the `.gitignore` rule (`**/config.local`, `.gitignore:109`) is and always was effective, and the identity exists only in the owner's working tree. The tracked config header ("identity intentionally omitted") and the zsh wrapper comment ("machine-specific, not tracked") are accurate as written; the wrapper's `git config --global` writes land on the untracked on-disk file. (The original deviation claim was a baseline-audit error; see specs/010 for the correction.)
 2. **No health check for bat and tmux** (no `_health_tool_for` descriptor) — silently skipped by `install --all` (mirrors setup-engine deviation 5).
 3. **Ripgrep rc and lazygit/ghostty/starship contents are syntax-validated only** — no semantic assertions on settings values (theme names, keybinds, flags untested).
 4. **Ghostty `config.local` override is unshipped and untested** (optional by `?` prefix).
