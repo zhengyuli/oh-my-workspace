@@ -63,7 +63,7 @@ Appendix: Troubleshooting (reference only — not an execution step)
 - **claude-hud**: https://github.com/jarrodwatts/claude-hud
 - **RTK**: https://github.com/rtk-ai/rtk
 - **Obsidian Skills**: https://github.com/kepano/obsidian-skills
-- **Caveman**: https://github.com/JuliusBrussee/caveman
+- **Ponytail**: https://github.com/DietrichGebert/ponytail
 - **UI/UX Pro Max**: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - **superpowers**: https://github.com/obra/superpowers-marketplace
 - **last30days**: https://github.com/mvanhorn/last30days-skill
@@ -83,7 +83,7 @@ Claude Code supports a plugin system to extend functionality. This guide uses 7 
 | **zai-coding-plugins**      | GLM-specific plugins | Auto-configured by `@z_ai/coding-helper`                        |
 | **claude-hud**              | Status bar display   | [GitHub](https://github.com/jarrodwatts/claude-hud)             |
 | **obsidian-skills**         | Obsidian vault tools | [GitHub](https://github.com/kepano/obsidian-skills)             |
-| **caveman**                 | Token compression    | [GitHub](https://github.com/JuliusBrussee/caveman)              |
+| **ponytail**                | YAGNI enforcement    | [GitHub](https://github.com/DietrichGebert/ponytail)             |
 | **last30days-skill**        | Topic research       | [GitHub](https://github.com/mvanhorn/last30days-skill)          |
 | **ui-ux-pro-max-skill**    | UI/UX design system  | [GitHub](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 
@@ -99,8 +99,8 @@ claude plugin marketplace add jarrodwatts/claude-hud
 # Add Obsidian skills
 claude plugin marketplace add kepano/obsidian-skills
 
-# Add Caveman token-compression plugin
-claude plugin marketplace add JuliusBrussee/caveman
+# Add Ponytail YAGNI-enforcement plugin
+claude plugin marketplace add DietrichGebert/ponytail
 
 # Add last30days research skill
 claude plugin marketplace add mvanhorn/last30days-skill
@@ -162,11 +162,11 @@ claude plugin install claude-hud@claude-hud
 claude plugin install obsidian@obsidian-skills
 ```
 
-### 2.6 Caveman Marketplace (1 plugin)
+### 2.6 Ponytail Marketplace (1 plugin)
 
 ```bash
-# caveman - Token-efficient terse output (~75% token reduction)
-claude plugin install caveman@caveman
+# ponytail - YAGNI-driven development (lazy senior dev mode)
+claude plugin install ponytail@ponytail
 ```
 
 ### 2.7 UI/UX Pro Max Marketplace (1 plugin)
@@ -631,3 +631,58 @@ Your Claude Code environment is now fully configured with:
 - 30+ gstack skills
 
 Enjoy using Claude Code!
+
+---
+
+# Appendix: GLM API Configuration (moved from CLAUDE.md, 2026-12-05)
+
+This environment uses Zhipu GLM API instead of Anthropic. The following env vars in `~/.claude/settings.json` are critical for GLM compatibility — do NOT remove:
+- `ENABLE_TOOL_SEARCH: "0"` — prevents tool search conflicts
+- `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS: "1"` — prevents unsupported API calls
+- `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"` — stops Anthropic telemetry
+- `CLAUDE_CODE_ATTRIBUTION_HEADER: "0"` — disables attribution header for GLM API compatibility
+
+Model mapping (as written by `agent/claude/pre-setup.sh:356-363`): model `sonnet[1m]`, Haiku → glm-4.5-air, Sonnet → glm-5-turbo, Opus → glm-5.2.
+
+---
+
+# Appendix: Skill Routing (moved from CLAUDE.md, 2026-12-05)
+
+When the user's request matches an available skill, invoke it via the Skill tool. The
+skill has multi-step workflows, checklists, and quality gates that produce better
+results than an ad-hoc answer. When in doubt, invoke the skill. A false positive is
+cheaper than a false negative.
+
+Key routing rules:
+- Product ideas, "is this worth building", brainstorming → invoke /office-hours
+- Strategy, scope, "think bigger", "what should we build" → invoke /plan-ceo-review
+- Architecture, "does this design make sense" → invoke /plan-eng-review
+- Design system, brand, "how should this look" → invoke /design-consultation
+- Design review of a plan → invoke /plan-design-review
+- Developer experience of a plan → invoke /plan-devex-review
+- "Review everything", full review pipeline → invoke /autoplan
+- Bugs, errors, "why is this broken", "wtf", "this doesn't work" → invoke /investigate
+- Test the site, find bugs, "does this work" → invoke /qa (or /qa-only for report only)
+- Code review, check the diff, "look at my changes" → invoke /review
+- Visual polish, design audit, "this looks off" → invoke /design-review
+- Developer experience audit, try onboarding → invoke /devex-review
+- Ship, deploy, create a PR, "send it" → invoke /ship
+- Merge + deploy + verify → invoke /land-and-deploy
+- Configure deployment → invoke /setup-deploy
+- Post-deploy monitoring → invoke /canary
+- Update docs after shipping → invoke /document-release
+- Weekly retro, "how'd we do" → invoke /retro
+- Second opinion, codex review → invoke /codex
+- Safety mode, careful mode, lock it down → invoke /careful or /guard
+- Restrict edits to a directory → invoke /freeze or /unfreeze
+- Upgrade gstack → invoke /gstack-upgrade
+- Save progress, "save my work" → invoke /context-save
+- Resume, restore, "where was I" → invoke /context-restore
+- Security audit, OWASP, "is this secure" → invoke /cso
+- Make a PDF, document, publication → invoke /make-pdf
+- Launch real browser for QA → invoke /open-gstack-browser
+- Import cookies for authenticated testing → invoke /setup-browser-cookies
+- Performance regression, page speed, benchmarks → invoke /benchmark
+- Review what gstack has learned → invoke /learn
+- Tune question sensitivity → invoke /plan-tune
+- Code quality dashboard → invoke /health
