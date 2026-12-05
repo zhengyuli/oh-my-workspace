@@ -21,7 +21,9 @@
 " Loaded via: VIMINIT="set nocp | execute 'source' ..." (set in 00-env.zsh)
 " XDG: Manually redirected (Vim predates XDG; VIMINIT bypasses default loader)
 "      - Data:  $XDG_DATA_HOME/vim/undo  (~/.local/share/vim/undo)
-"      - State: $XDG_STATE_HOME/vim/viminfo  (~/.local/state/vim/viminfo)
+"      - State: per-editor, never shared (formats differ — see below):
+"               nvim shada $XDG_STATE_HOME/vim/viminfo (msgpack, historical name)
+"               vim viminfo $XDG_STATE_HOME/vim/viminfo.vim (plain text)
 "
 " References:
 "   1. Vim Options: https://vimdoc.sourceforge.net/htmldoc/options.html
@@ -62,8 +64,15 @@ let &runtimepath = s:cfg  . '/vim,'
                \ . s:cfg  . '/vim/after,'
                \ . $VIMRUNTIME
 
-" viminfo → state dir (persistent but not config)
-let &viminfofile = s:state . '/vim/viminfo'
+" State → one file per editor, never shared: nvim's shada is msgpack,
+" vim's viminfo is plain text — each editor errors on the other's format.
+" nvim keeps the existing path (live shada data lives there; renaming it
+" would orphan that data), plain vim gets its own sibling file.
+if has('nvim')
+  let &shadafile = s:state . '/vim/viminfo'
+else
+  let &viminfofile = s:state . '/vim/viminfo.vim'
+endif
 
 " undo → data dir (valuable, keep across reinstalls)
 let &undodir = s:data . '/vim/undo'

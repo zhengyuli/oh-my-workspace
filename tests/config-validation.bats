@@ -201,10 +201,14 @@ with open(sys.argv[1]) as f:
     skip "vim not installed"
   fi
   # Hermetic run: isolated HOME/XDG so the test never touches the user's
-  # real viminfo/state (and never depends on it). -es: silent ex mode;
-  # -i NONE: no viminfo; plain-Vim path (no plugin manager) is offline.
+  # real viminfo/state (and never depends on it). The state dir is
+  # pre-seeded with nvim-format (msgpack-shaped) bytes at the shared path
+  # vim used to read — the defect 011 fixes: vim must not choke on data
+  # belonging to the other editor.
   local tmp_home
   tmp_home="$(mktemp -d)"
+  mkdir -p "${tmp_home}/.local/state/vim"
+  printf '\001\317\000generator nvim fake-msgpack' > "${tmp_home}/.local/state/vim/viminfo"
   run env HOME="${tmp_home}" \
     XDG_CONFIG_HOME="${tmp_home}/.config" \
     XDG_DATA_HOME="${tmp_home}/.local/share" \
