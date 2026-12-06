@@ -13,7 +13,7 @@
 #   2026-03-25 00:00 zhengyu li <lizhengyu419@outlook.com> created.
 #
 # Commentary:
-#   Custom keybindings for Yazi file manager (smart-enter, filter, zoom, etc.)
+#   Custom keybindings for Yazi file manager (smart-enter, filter, etc.)
 #
 # References:
 #   1. https://yazi-rs.github.io/docs/configuration/keymap/
@@ -53,18 +53,6 @@ desc = "Smart filter"
 on = "T"
 run = "plugin toggle-pane max-preview"
 desc = "Maximize or restore preview pane"
-
-# --- Zoom ---
-# Plus/minus for intuitive zoom in/out of preview pane
-[[mgr.prepend_keymap]]
-on = "+"
-run = "plugin zoom 1"
-desc = "Zoom in preview"
-
-[[mgr.prepend_keymap]]
-on = "-"
-run = "plugin zoom -1"
-desc = "Zoom out preview"
 
 # --- Help ---
 [[mgr.prepend_keymap]]

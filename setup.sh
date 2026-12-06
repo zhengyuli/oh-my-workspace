@@ -1140,7 +1140,6 @@ _post_install_yazi() {
     "yazi-rs/plugins:smart-filter"
     "yazi-rs/plugins:full-border"
     "yazi-rs/plugins:toggle-pane"
-    "yazi-rs/plugins:zoom"
     "yazi-rs/plugins:git"
     "yazi-rs/flavors:catppuccin-mocha"
   )

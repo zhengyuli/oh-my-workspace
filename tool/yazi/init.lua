@@ -11,7 +11,6 @@
 --   - smart-enter:   Enter directory or open file (key binding)
 --   - smart-filter:  Interactive filtering (key binding)
 --   - toggle-pane:   Toggle preview pane (key binding)
---   - zoom:          Zoom preview pane (key binding)
 --
 -- References:
 --   1. https://yazi-rs.github.io/docs/configuration/init/

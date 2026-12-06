@@ -6,6 +6,8 @@
 
 ## User Story — Consistent Nerd Font git signs from the plugin-documented config place (P1)
 Git status styles/signs move to theme.toml's `[git]` section (the plugin-documented place; the flavor does not define `[git]`): 8 catppuccin styles + 8 Nerd Font signs (⭘ ignored, ? untracked, 󰦒 unstaged, ✔ staged, ✚ added, ✖ deleted); clean/clean_sign deliberately omitted (clean files show no marker). init.lua only wires the plugin. Verified against the vendored plugin source (main.lua theme()) and the upstream README for rev 97fc4fe.
+**Reversal (user decision, same day)**: imagemagick removed from the Brewfile and the zoom.yazi plugin deleted entirely (Brewfile, keymap +/− bindings, init.lua plugin list, setup.sh `_YAZI_PACKAGES`, vendored dir, package.toml) — yazi's built-in preview adapters cover image viewing, and the user does not use the zoom feature, so the heavy source-build dependency chain (llvm/rust were required to build from source) was not justified.
+
 Also: the yazi trio's Level-1 delimiter sandwiches completed (opening delimiters were genuinely missing — 016's structural check only looked forward from delimiters and missed this form); Brewfile gains imagemagick (zoom.yazi hard dependency, verified in the vendored plugin source) and utftex moves to Document Tools.
 
 ## Requirements
