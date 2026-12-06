@@ -833,8 +833,8 @@ augroup vimrc
     "   *.tex → filetype 'tex'/'plaintex', parser 'latex'
     "   *.sh  → filetype 'sh', parser 'bash'
     lua << EOF
-vim.treesitter.language.register('latex', {'tex', 'plaintex', 'latex'})
-vim.treesitter.language.register('bash', {'sh', 'bash'})
+  vim.treesitter.language.register('latex', {'tex', 'plaintex', 'latex'})
+  vim.treesitter.language.register('bash', {'sh', 'bash'})
 EOF
     autocmd FileType markdown,html,yaml,tex,plaintex,latex,python,go,rust,sh,bash,json,toml,css,javascript,typescript
       \ lua vim.treesitter.start()

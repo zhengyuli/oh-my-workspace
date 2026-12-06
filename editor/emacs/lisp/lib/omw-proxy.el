@@ -106,7 +106,7 @@ If neither source is configured, a warning is displayed."
              omw/http-proxy)))
     (if proxy
         (progn
-          (setq omw/http-proxy proxy)
+          (setopt omw/http-proxy proxy)
           (omw/set-http-proxy proxy))
       (message
        "No HTTP proxy.  Set HTTP_PROXY env or `omw/http-proxy` variable."))))

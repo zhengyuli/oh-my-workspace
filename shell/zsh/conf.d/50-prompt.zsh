@@ -47,6 +47,7 @@ if command -v starship &>/dev/null; then
      [[ "$TERM" == kitty* ]] || \
      [[ -n "$TMUX" ]]; then
     autoload -Uz add-zsh-hook
+    # Update the terminal window title to the current working directory.
     _omw_set_window_title() { print -Pn "\e]0;%~\a" }
     add-zsh-hook precmd _omw_set_window_title
   fi
@@ -54,6 +55,7 @@ if command -v starship &>/dev/null; then
 else
   # Used when no external prompt tools are installed. No configuration needed.
   autoload -Uz vcs_info add-zsh-hook
+  # Refresh vcs_info once per prompt for the fallback prompt rendering.
   _omw_vcs_info_precmd() { vcs_info }
   add-zsh-hook precmd _omw_vcs_info_precmd
 

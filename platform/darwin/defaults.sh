@@ -59,6 +59,7 @@ trap '_err_handler' ERR
 readonly SIDEBAR_ICON_SIZE_MEDIUM=2
 readonly WINDOW_RESIZE_FAST=0.001
 readonly STANDBY_DELAY_24H=86400
+readonly STARTUP_SOUND_MUTED=1
 readonly DISABLE_LINE_MARKS=0
 
 # --- Keyboard ---
@@ -108,7 +109,7 @@ _general_ui() {
   sudo pmset -c standbydelay "${STANDBY_DELAY_24H}"
 
   # Disable startup sound
-  sudo nvram StartupMute=1
+  sudo nvram StartupMute="${STARTUP_SOUND_MUTED}"
 
   # Rebuild the Launch Services database to remove duplicate entries
   # from "Open With" menus across all applications.

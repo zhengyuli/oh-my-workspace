@@ -142,7 +142,18 @@ log_info() { _log "${_BLUE}" info out "$*"; }
 _phase_total=1
 _phase_index=0
 
+# Phase totals per command (see _phase).
+readonly PHASES_INSTALL_ALL=5
+readonly PHASES_INSTALL_ALL_DRY=4
+readonly PHASES_INSTALL_PKG=2
+readonly PHASES_UNINSTALL=1
+readonly PHASES_STATUS_PREREQ=1
+readonly PHASES_STATUS_PACKAGES=2
+
 # Print a phase progress header: [N/Total] Title.
+# Globals:
+#   _phase_index (read/write) - Current phase counter.
+#   _phase_total (read)       - Total phase count for the running command.
 _phase() {
   _phase_index=$(( _phase_index + 1 ))
   printf '\n%b[%d/%d]%b %b%s%b\n' "${_DIM}" "${_phase_index}" "${_phase_total}" "${_RESET}" "${_BOLD}" "$*" "${_RESET}"
@@ -238,7 +249,24 @@ _is_valid_pkg() {
   return 1
 }
 
-_VALIDATED_PKGS=()
+
+# Resolve a short package name ("zsh") to its full PKG_ALL path.
+# Prints the full path, or nothing when no match exists (caller treats
+# empty output as an unknown package).
+# Globals:
+#   PKG_ALL (read)
+# Arguments:
+#   $1 - Short package name.
+_resolve_short_name() {
+  local -r p="$1"
+  local pkg
+  for pkg in "${PKG_ALL[@]}"; do
+    if [[ "$(pkg_name "${pkg}")" == "${p}" ]]; then
+      printf '%s\n' "${pkg}"
+      return 0
+    fi
+  done
+}
 
 # Resolve user-provided package names to full paths.
 # Accepts both short names ("zsh") and full paths ("shell/zsh").
@@ -252,7 +280,7 @@ _VALIDATED_PKGS=()
 #   0 if at least one valid package resolved, 1 otherwise.
 validate_pkgs() {
   _VALIDATED_PKGS=()
-  local p pkg match existing seen
+  local p match existing seen
 
   for p in "$@"; do
     if [[ -z "${p}" ]]; then
@@ -263,12 +291,7 @@ validate_pkgs() {
     if _is_valid_pkg "${p}"; then
       match="${p}"
     else
-      for pkg in "${PKG_ALL[@]}"; do
-        if [[ "$(pkg_name "${pkg}")" == "${p}" ]]; then
-          match="${pkg}"
-          break
-        fi
-      done
+      match="$(_resolve_short_name "${p}")"
     fi
 
     if [[ -z "${match}" ]]; then
@@ -609,6 +632,26 @@ readonly -a _LINKS_prog_lang_typescript_bun=(
 )
 
 # --- Conflict Resolution ---
+
+# Remove a non-empty directory whose contents are entirely workspace-owned.
+# In dry-run, prints the intent and removes nothing.
+# Arguments:
+#   $1 - Target directory path.
+# Returns:
+#   0 if removed (or dry-run intent printed); 1 if not fully workspace-owned.
+_remove_owned_dir() {
+  local -r target="$1"
+  if ! _dir_all_ours "${target}"; then
+    return 1
+  fi
+  if "${dry_run}"; then
+    log_info "[dry-run] would replace directory of symlinks: ${target}"
+    return 0
+  fi
+  rm -rf "${target}"
+  return 0
+}
+
 # Check recursively if a directory contains only workspace-owned content.
 # A directory is "all ours" if every entry is either a symlink pointing into
 # WORKSPACE_DIR, or a subdirectory that is itself "all ours".
@@ -695,12 +738,7 @@ _resolve_conflict() {
     fi
     if [[ -n "$(ls -A "${target}")" ]]; then
       # Check if all contents are workspace-owned (symlinks to us or dirs of symlinks)
-      if _dir_all_ours "${target}"; then
-        if "${dry_run}"; then
-          log_info "[dry-run] would replace directory of symlinks: ${target}"
-          return 0
-        fi
-        rm -rf "${target}"
+      if _remove_owned_dir "${target}"; then
         return 0
       fi
 
@@ -729,6 +767,24 @@ _resolve_conflict() {
 }
 
 # --- Link Helpers ---
+
+# Recreate an already-correct symlink when force is set; no-op otherwise.
+# Arguments:
+#   $1 - Absolute source path.
+#   $2 - Destination path.
+#   $3 - Force flag ("true" or "false").
+_relink_if_forced() {
+  local -r src="$1" dest="$2" force="$3"
+  if ! "${force}"; then
+    return 0
+  fi
+  if "${dry_run}"; then
+    log_info "[dry-run]   relink: ${dest}"
+    return 0
+  fi
+  rm -f "${dest}"
+  ln -sf "${src}" "${dest}"
+}
 # Create a single symlink from source to destination.
 # Handles conflict detection, dry-run mode, and force mode.
 # Arguments:
@@ -745,14 +801,7 @@ _create_link() {
     current="$(readlink "${dest}")"
 
     if [[ "${current}" == "${src}" ]]; then
-      if "${force}"; then
-        if "${dry_run}"; then
-          log_info "[dry-run]   relink: ${dest}"
-          return 0
-        fi
-        rm -f "${dest}"
-        ln -sf "${src}" "${dest}"
-      fi
+      _relink_if_forced "${src}" "${dest}" "${force}"
       return 0
     fi
 
@@ -1262,9 +1311,9 @@ cmd_install() {
   # --- All Packages ---
   if "${do_all}"; then
     if "${dry_run}"; then
-      _phase_total=4
+      _phase_total="${PHASES_INSTALL_ALL_DRY}"
     else
-      _phase_total=5
+      _phase_total="${PHASES_INSTALL_ALL}"
     fi
     _phase_index=0
 
@@ -1302,7 +1351,7 @@ cmd_install() {
     die "No valid packages specified"
   fi
 
-  _phase_total=2
+  _phase_total="${PHASES_INSTALL_PKG}"
   _phase_index=0
 
   _phase "Link Packages"
@@ -1376,7 +1425,7 @@ cmd_uninstall() {
     target_pkgs=("${_VALIDATED_PKGS[@]}")
   fi
 
-  _phase_total=1
+  _phase_total="${PHASES_UNINSTALL}"
   _phase_index=0
 
   _phase "Unlink Packages"
@@ -1404,14 +1453,14 @@ cmd_status() {
     pkgs=("${PKG_ALL[@]}")
   fi
 
-  _phase_total=1
+  _phase_total="${PHASES_STATUS_PREREQ}"
   _phase_index=0
 
   _phase "Prerequisites"
   if _has_xcode_cli; then log_ok "Xcode CLI"; else log_warn "Xcode CLI: missing"; fi
   if _has_homebrew; then log_ok "Homebrew"; else log_warn "Homebrew: missing"; fi
 
-  _phase_total=2
+  _phase_total="${PHASES_STATUS_PACKAGES}"
   _phase "Packages"
   local pkg
 
@@ -1424,6 +1473,7 @@ cmd_status() {
   done
 }
 
+# Print the full help text: commands, flags, package list, examples.
 cmd_help() {
   cat <<EOF
 ${_BOLD}oh-my-workspace setup${_RESET}
@@ -1474,6 +1524,7 @@ EOF
 # Entry Point
 # -----------------------------------------------------------------------------
 
+# Entry point: validate the platform, then dispatch to the command.
 main() {
   if [[ "$(uname -s)" != Darwin ]]; then
     printf 'error: macOS required\n' >&2

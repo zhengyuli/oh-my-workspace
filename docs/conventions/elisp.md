@@ -439,16 +439,17 @@ All package configuration must use `use-package`. Follow this keyword order:
 3. `:when` / `:if`
 4. `:after`
 5. `:requires`
-6. `:mode` / `:interpreter`
-7. `:magic` / `:magic-fallback`
-8. `:hook`
-9. `:bind` / `:bind*`
-10. `:bind-keymap` / `:bind-keymap*`
-11. `:chords`
-12. `:custom-face`
-13. `:custom`
-14. `:init`
-15. `:config`
+6. `:commands`
+7. `:mode` / `:interpreter`
+8. `:magic` / `:magic-fallback`
+9. `:hook`
+10. `:bind` / `:bind*`
+11. `:bind-keymap` / `:bind-keymap*`
+12. `:chords`
+13. `:custom-face`
+14. `:custom`
+15. `:init`
+16. `:config`
 
 ```elisp
 (use-package magit
@@ -645,8 +646,8 @@ sensitive values from environment variables via `getenv`.
 
 ## References
 
-1. [Emacs Lisp Manual](https://www.gnu.org/software/emacs/manual/html_node/elisp/)
-2. [use-package Documentation](https://github.com/jwiegley/use-package)
+2. [Emacs Lisp Manual](https://www.gnu.org/software/emacs/manual/html_node/elisp/)
+3. [use-package Documentation](https://github.com/jwiegley/use-package)
 
 ## Validation
 

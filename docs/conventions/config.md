@@ -54,7 +54,7 @@ Tools that require environment variable redirection: set in `conf.d/00-env.zsh`.
 # =============================================================================
 ```
 
-**Mode mappings**: `gitconfig` (git/config), `conf` (ripgrep/rc, ghostty/config).
+**Mode mappings**: `gitconfig` (git/config), `gitignore` (git/ignore), `conf` (ripgrep/rc, ghostty/config, bat/config, tmux/tmux.conf).
 
 ## Delimiter Hierarchy
 

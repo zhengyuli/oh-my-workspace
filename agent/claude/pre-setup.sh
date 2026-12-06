@@ -103,6 +103,9 @@ log_info() { _log "${C_B}" info out "$*"; }
 
 # Phase header: top-level, dim step indicator [N/M] with bold title.
 # Set _phase_total before the first call. Counter auto-increments.
+# Globals:
+#   _phase_index (read/write) - Current phase counter.
+#   _phase_total (read)       - Total phase count for the running command.
 _phase_total=1
 _phase_index=0
 

@@ -569,6 +569,10 @@ Do not scatter options across multiple files.
 
 **Exceptions**: completion-related options (e.g., `setopt AUTO_MENU`) may live
 in the completion config file for co-location with their zstyle settings.
+**Feature-local setopt**: a `setopt` needed only by one conditional feature
+may be set inside that block with a why-comment (e.g., `PROMPT_SUBST` inside
+`50-prompt.zsh`'s vcs_info fallback — enabling it globally would expand every
+PROMPT value).
 
 ## conf.d/ Organization
 

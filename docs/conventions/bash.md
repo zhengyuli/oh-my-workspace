@@ -37,6 +37,9 @@ the same rules minus the shebang (see below).
 **Shebang**: `#!/usr/bin/env bash` is required only for directly executable
 scripts.  Sourced files (function libraries, completion scripts, env setup)
 must omit the shebang.
+**BATS test files** (`tests/*.bats`) use a minimal one-line header
+(`# file.bats — description`) instead of the full template below — the
+runner, not the script, defines their execution context.
 
 ## Delimiter Hierarchy
 
@@ -168,6 +171,11 @@ enough to show what it does.
 **When NOT to comment**:
 - Self-documenting variable/function names
 - Obvious operations (`# Increment count` before `(( count += 1 ))`)
+
+**Exception — preference/manifest scripts**: in scripts whose lines are
+opaque tool invocations (e.g. `defaults write` in
+`platform/darwin/defaults.sh`), a comment decoding the cryptic key name
+IS a why-comment — it is the only human-readable index of the row.
 
 **No end-of-line comments** — place comments on a separate line above
 the code (see [Anti-Patterns > Don't: End-of-Line Comments](#dont-end-of-line-comments)).
