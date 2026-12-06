@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # setup.bats — BATS test suite for setup.sh
 
-load setup-helper
+load "helpers/setup-helper"
 
 # =============================================================================
 # Package Model Tests

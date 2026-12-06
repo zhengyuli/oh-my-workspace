@@ -47,4 +47,6 @@ by point-max and a no-progress guard rather than by an error alone."
            (setq failed (1+ failed))))))
     (kill-emacs (if (> failed 0) 1 0))))
 
+(provide 'editor-syntax-check)
+
 ;;; editor-syntax-check.el ends here

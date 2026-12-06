@@ -33,6 +33,11 @@ and every module under `lisp/` (including `site-packages/`).
 ;; ============================================================================
 ```
 
+**Test helpers** (`tests/helpers/*.el`) are exempt from the full header
+template: they require the lexical-binding cookie, a one-line description,
+`(provide ...)`, and the ends-here tail — the bats suite, not a package
+user, is their consumer.
+
 ## File Tail
 
 ```elisp

@@ -129,7 +129,9 @@ oh-my-workspace/
 ├── tests/                # BATS test suite (336 tests)
 │   ├── zsh-helper.bash   # Shared zsh test utilities
 │   ├── mocks/            # Mock dirs (setup/, pre-setup/, zsh/)
-│   └── *.bats           # Test files
+│   ├── *.bats           # Test files (the only test entries)
+│   ├── helpers/          # Invoked helpers (bats load libs, elisp scanner)
+│   └── mocks/            # Command mock scripts
 │
 ├── shell/                # Shell configuration
 │   └── zsh/              # ~/.config/zsh/, ~/.zshenv

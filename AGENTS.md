@@ -158,7 +158,9 @@ bats --verbose-run tests/
 **Test architecture**: BATS orchestrates; zsh modules run via `zsh -c` subprocesses for native zsh feature support. All tests use isolated `$HOME`, mock PATH, and no network access.
 
 **Key files**:
-- `tests/zsh-helper.bash` — shared utilities (`run_zsh`, `setup_zsh_env`, `teardown_zsh_env`)
+- `tests/helpers/zsh-helper.bash` — shared utilities (`run_zsh`, `setup_zsh_env`, `teardown_zsh_env`)
+- `tests/helpers/setup-helper.bash` — setup.bats utilities (sources setup.sh, mocked env)
+- `tests/helpers/editor-syntax-check.el` — elisp sexp scanner, invoked by `emacs --batch` under the bats suite
 - `tests/mocks/zsh/` — mock scripts for zsh tests (brew, starship, fzf, uv, zoxide, defaults, etc.)
 - `tests/mocks/setup/` — mock scripts for setup.sh tests (curl, uname, etc.)
 - `tests/mocks/pre-setup/` — mock scripts for pre-setup.sh tests (bunx, claude, jq, sw_vers)
