@@ -1,4 +1,4 @@
-;;; editor-syntax-check.el -*- lexical-binding: t; -*-
+;;; elisp-syntax-check.el -*- lexical-binding: t; -*-
 ;; Sexp scan for Emacs Lisp sources used by tests/config-validation.bats.
 ;;
 ;; Why not byte-compile: batch-byte-compile EVALUATES top-level (require ...)
@@ -10,7 +10,7 @@
 ;; reviewable and testable on its own.
 ;;
 ;; Usage:
-;;   emacs --batch -Q -l tests/editor-syntax-check.el -f omw-syntax-scan-all \
+;;   emacs --batch -Q -l tests/helpers/elisp-syntax-check.el -f omw-elisp-syntax-scan-all \
 ;;     file1.el file2.el ...
 ;;
 ;; Exit code: 0 when every file scans clean, 1 otherwise.
@@ -35,7 +35,7 @@ by point-max and a no-progress guard rather than by an error alone."
       (scan-error
        (error "unbalanced syntax near position %d" (nth 2 err))))))
 
-(defun omw-syntax-scan-all ()
+(defun omw-elisp-syntax-scan-all ()
   "Scan every file in `command-line-args-left'; exit non-zero on failure."
   (let ((failed 0))
     (while command-line-args-left
@@ -47,6 +47,6 @@ by point-max and a no-progress guard rather than by an error alone."
            (setq failed (1+ failed))))))
     (kill-emacs (if (> failed 0) 1 0))))
 
-(provide 'editor-syntax-check)
+(provide 'elisp-syntax-check)
 
-;;; editor-syntax-check.el ends here
+;;; elisp-syntax-check.el ends here

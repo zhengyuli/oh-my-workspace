@@ -263,7 +263,7 @@ with open(sys.argv[1]) as f:
   if ! command -v emacs >/dev/null 2>&1; then
     skip "emacs not installed"
   fi
-  # Sexp scan via tests/helpers/editor-syntax-check.el: catches unbalanced parens
+  # Sexp scan via tests/helpers/elisp-syntax-check.el: catches unbalanced parens
   # and stray quotes without evaluating top-level (require ...) forms,
   # which byte-compile would do and which fail on machines without the
   # melpa packages installed. Purely syntactic, fully offline.
@@ -273,8 +273,8 @@ with open(sys.argv[1]) as f:
     files+=("$f")
   done < <(find "${REPO_ROOT}/editor/emacs/lisp" -name '*.el' -print0)
   run emacs --batch -Q \
-    -l "${REPO_ROOT}/tests/helpers/editor-syntax-check.el" \
-    -f omw-syntax-scan-all "${files[@]}"
+    -l "${REPO_ROOT}/tests/helpers/elisp-syntax-check.el" \
+    -f omw-elisp-syntax-scan-all "${files[@]}"
   (( status == 0 ))
 }
 
