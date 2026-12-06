@@ -17,6 +17,10 @@ Applies to extension-less configuration files linked from this repo:
 `tool/git/config` (and `ignore`), `tool/ripgrep/rc`, `terminal/ghostty/config`,
 `tool/bat/config`, and `tool/tmux/tmux.conf`.
 
+`tool/git/config.local.example` is deliberately out of scope: its copy
+becomes the user's live `config.local`, so it carries a minimal header
+instead of the full template below.
+
 ## XDG Path Mapping
 
 This repository is XDG-compliant. Each tool's config location:
@@ -136,14 +140,16 @@ Rules:
 
 ## Indentation
 
-- **Within INI sections** (git config): indent key-value pairs 4 spaces.
+- **Within INI sections** (git config): indent key-value pairs with **tabs**
+  — git's own `--edit` output and community convention use tabs; the repo's
+  files already do. Other INI-like tools follow the tool's native style.
 - **Flat key-value files** (ripgrep, ghostty): no indentation.
 
 ```conf
-# Git config — indented within [section]
+# Git config — tab-indented within [section]
 [core]
-    pager = delta
-    autocrlf = input
+	pager = delta
+	autocrlf = input
 
 # Ghostty/ripgrep — flat, no indentation
 font-family = "SauceCodePro Nerd Font"
