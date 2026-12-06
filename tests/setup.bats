@@ -709,9 +709,16 @@ load setup-helper
 
 @test "_run_post_install_hooks: skips unknown packages" {
   _source_setup
-  run _run_post_install_hooks "tool/git"
+  run _run_post_install_hooks "tool/unknown-pkg"
   (( status == 0 ))
   [[ -z "$output" ]]
+}
+
+@test "_run_post_install_hooks: git hook skips when not linked" {
+  _source_setup
+  run _run_post_install_hooks "tool/git"
+  (( status == 0 ))
+  [[ "$output" == *"git config.local: skipped"* ]]
 }
 
 # =============================================================================

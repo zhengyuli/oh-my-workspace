@@ -1,6 +1,7 @@
 # config.local.example — machine-local Git configuration template
 #
-# Copy to config.local (same directory) and fill in your identity:
+# Derived automatically by `./setup.sh install tool/git` (or --all) when
+# config.local does not exist yet. To recreate manually:
 #   cp config.local.example config.local
 #
 # config.local is gitignored (**/config.local) and never tracked — the
@@ -17,5 +18,9 @@
 	clean = git-lfs clean -- %f
 
 [user]
-	name = Your Name
-	email = you@example.com
+	# Uncomment after filling in, or set via git (the zsh git() wrapper
+	# redirects `git config --global` writes into this file):
+	#   git config --global user.name "Your Name"
+	#   git config --global user.email "you@example.com"
+	# name = Your Name
+	# email = you@example.com

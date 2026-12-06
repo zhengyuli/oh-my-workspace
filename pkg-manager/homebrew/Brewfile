@@ -56,6 +56,8 @@ brew "carapace"
 # -----------------------------------------------------------------------------
 # Version control system
 brew "git"
+# Large File Support for git (config.local.example ships its filters)
+brew "git-lfs"
 # Simple terminal UI for git commands
 brew "lazygit"
 # Syntax-highlighting pager for git diff

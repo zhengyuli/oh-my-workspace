@@ -123,3 +123,5 @@ Test anchors (`tests/config-validation.bats`): starship TOML (:10-17), yazi×4 +
 - **SC-002**: After `install --all`, every FR-001 target exists as a symlink into the workspace.
 - **SC-003**: The yazi post-install hook yields a working plugin set (smart-enter on `l`, git signs in listings) on a provisioned machine.
 - **SC-004**: `git config --global --list` on a provisioned machine shows the tracked config merged with config.local and no aliases.
+
+9. **config.local lifecycle (017)**: the git package gained a post-install hook — on first install, a missing `~/.config/git/config.local` is derived from the tracked `config.local.example` (lfs filters active, `[user]` identity commented); user-managed files are never overwritten. git-lfs added to the Brewfile (was missing — the lfs filters had no binary).

@@ -1184,6 +1184,38 @@ _hook_run() {
   esac
 }
 
+# Derive the machine-local git config from the tracked example on first
+# install: config.local is gitignored (never committed), so a fresh clone
+# lacks it — including the [filter "lfs"] section git-lfs needs. The
+# example's [user] identity ships commented; uncomment after filling in,
+# or set via `git config --global user.name/email` (the zsh git() wrapper
+# redirects those writes into this file).
+# Globals:
+#   WORKSPACE_DIR (read) - Repo root (example source).
+# Returns:
+#   0 when derived or already present; 2 when skipped (not linked);
+#   1 when the example is missing.
+_post_install_git() {
+  if ! is_linked tool/git; then
+    return 2
+  fi
+
+  local -r example="${WORKSPACE_DIR}/tool/git/config.local.example"
+  local -r dest="${HOME}/.config/git/config.local"
+
+  if [[ -e "${dest}" ]]; then
+    return 2
+  fi
+
+  if [[ ! -f "${example}" ]]; then
+    log_warn "git: config.local.example missing, cannot derive config.local"
+    return 1
+  fi
+
+  cp "${example}" "${dest}"
+  log_ok "derived config.local from example (identity placeholders commented)"
+}
+
 # Dispatch post-install hooks for packages that have one.
 _run_post_install_hooks() {
   local pkg
@@ -1191,6 +1223,7 @@ _run_post_install_hooks() {
     case "${pkg}" in
       shell/zsh) _hook_run 'zsh shell switch' _post_install_shell_zsh ;;
       tool/yazi) _hook_run 'yazi plugins' _post_install_yazi ;;
+      tool/git) _hook_run 'git config.local' _post_install_git ;;
     esac
   done
 }

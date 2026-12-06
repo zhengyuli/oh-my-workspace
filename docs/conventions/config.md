@@ -314,6 +314,12 @@ For git specifically, use the split-file strategy with `[include]`:
 - ghostty: `config-file = ?config.local` (the `?` prefix suppresses errors
   if the file is absent)
 
+**Lifecycle**: the machine-local `config.local` is gitignored and derived
+from `config.local.example` by the `tool/git` post-install hook when
+absent (lfs filters active, `[user]` identity commented — fill via the
+uncommented lines or `git config --global`); user-managed files are never
+overwritten.
+
 ## References
 
 1. [Git Configuration](https://git-scm.com/docs/git-config)
