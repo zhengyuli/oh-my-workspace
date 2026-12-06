@@ -130,6 +130,8 @@ brew "bzip2"
 # -----------------------------------------------------------------------------
 # Universal document converter
 brew "pandoc"
+# LaTeX-to-unicode converter for render-markdown.nvim (neovim markdown)
+brew "utftex"
 
 # -----------------------------------------------------------------------------
 # Spell Checking
@@ -154,6 +156,8 @@ brew "ffmpegthumbnailer"
 brew "sevenzip"
 # PDF preview for yazi
 brew "poppler"
+# Image enlargement for the zoom.yazi plugin (requires >= 7.1.1)
+brew "imagemagick"
 
 # -----------------------------------------------------------------------------
 # Text Editors
@@ -218,9 +222,6 @@ brew "rustup"
 
 # Lua -- lightweight scripting language (yazi plugins, neovim config, etc.)
 brew "lua"
-
-# utftex -- LaTeX-to-unicode converter for render-markdown.nvim
-brew "utftex"
 
 # -----------------------------------------------------------------------------
 # Window Management

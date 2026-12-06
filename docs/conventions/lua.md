@@ -137,9 +137,10 @@ Plugin options use named keys with plain values, ordered as the plugin's
 documentation lists them; pin plugin versions in `package.toml`
 (ya-generated, untracked), never in this file.
 
-Git status colors are theme constants (catppuccin) — when changing
-theme, update `init.lua` and `theme.toml` together; they are one visual
-system split across two files.
+Plugin theming (styles/signs) belongs in `theme.toml` — e.g. git.yazi's
+`[git]` section is the plugin-documented place, and the flavor does not
+define it. Keep all yazi colors out of `init.lua`: this file wires
+plugins, `theme.toml` paints them.
 
 ## Embedded Lua in vimrc
 

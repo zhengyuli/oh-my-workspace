@@ -29,23 +29,8 @@ require("full-border"):setup()
 -- Git Plugin
 -- -----------------------------------------------------------------------------
 
--- Configure git status indicators with catppuccin-mocha colors
-th.git = th.git or {}
-th.git.modified = ui.Style():fg("#f9e2af")
-th.git.added = ui.Style():fg("#a6e3a1")
-th.git.untracked = ui.Style():fg("#f5c2e7")
-th.git.ignored = ui.Style():fg("#6c7086")
-th.git.deleted = ui.Style():fg("#f38ba8")
-th.git.updated = ui.Style():fg("#89b4fa")
-
-th.git.modified_sign = "M"
-th.git.added_sign = "A"
-th.git.untracked_sign = "?"
-th.git.ignored_sign = "!"
-th.git.deleted_sign = "D"
-th.git.updated_sign = "U"
-
--- Enable git plugin with order for linemode display
+-- Git status styles/signs live in theme.toml's [git] section (the
+-- plugin-documented place); this file only wires the plugin.
 require("git"):setup {
 	order = 1500,
 }
