@@ -37,7 +37,7 @@ desc = "Enter directory or open file"
 
 [[mgr.prepend_keymap]]
 on = "o"
-run = "shell 'open \"$@\"' --confirm"
+run = "shell 'open %s'"
 desc = "Open with system default app"
 
 # --- Jump to Char ---
