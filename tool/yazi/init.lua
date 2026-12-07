@@ -10,6 +10,9 @@
 --   - git:           Git status indicators
 --   - smart-enter:   Enter directory or open file (key binding)
 --   - smart-filter:  Interactive filtering (key binding)
+--   - smart-paste:   Paste into the hovered directory (key binding)
+--   - jump-to-char:  Vim-style f<char> jump (key binding)
+--   - mime-ext:      Fast extension-based MIME detection
 --   - toggle-pane:   Toggle preview pane (key binding)
 --
 -- References:
@@ -32,4 +35,15 @@ require("full-border"):setup()
 -- plugin-documented place); this file only wires the plugin.
 require("git"):setup {
 	order = 1500,
+}
+
+-- Fast MIME detection via extension database (replaces the preset file(1)
+-- fetcher). Requires BOTH setup calls: mime-ext swaps the fetchers, and
+-- mime-ext.local configures the database. fallback_file1 preserves accuracy:
+-- types missing from the extension database fall back to the preset file(1)
+-- provider (vendored source verified — the README's options belong to the
+-- mime-ext.local entry point, not mime-ext:setup).
+require("mime-ext"):setup()
+require("mime-ext.local"):setup {
+	fallback_file1 = true,
 }

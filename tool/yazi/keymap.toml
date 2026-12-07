@@ -40,6 +40,14 @@ on = "o"
 run = "shell 'open \"$@\"' --confirm"
 desc = "Open with system default app"
 
+# --- Jump to Char ---
+# Vim-style f<char> jump. Deliberately takes lowercase f (the default
+# filter); filtering remains on F via smart-filter.
+[[mgr.prepend_keymap]]
+on = "f"
+run = "plugin jump-to-char"
+desc = "Jump to the first file starting with the next typed char"
+
 # --- Smart Filter ---
 # Shift+F for filter mode (capital F avoids conflict with lowercase f)
 [[mgr.prepend_keymap]]
@@ -86,8 +94,8 @@ desc = "Cut marked files"
 
 [[mgr.prepend_keymap]]
 on = "p"
-run = "paste"
-desc = "Paste copied files here"
+run = "plugin smart-paste"
+desc = "Paste copied files into the hovered directory"
 
 [[mgr.prepend_keymap]]
 on = "P"

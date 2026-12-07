@@ -1138,6 +1138,9 @@ _post_install_yazi() {
   local -ra _YAZI_PACKAGES=(
     "yazi-rs/plugins:smart-enter"
     "yazi-rs/plugins:smart-filter"
+    "yazi-rs/plugins:smart-paste"
+    "yazi-rs/plugins:jump-to-char"
+    "yazi-rs/plugins:mime-ext"
     "yazi-rs/plugins:full-border"
     "yazi-rs/plugins:toggle-pane"
     "yazi-rs/plugins:git"
