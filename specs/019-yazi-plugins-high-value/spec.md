@@ -2,7 +2,7 @@
 
 **Branch**: `019-yazi-plugins-high-value` | **Created**: 2026-12-07
 **Status**: Planned
-**Input**: User request to adopt high-value plugins from the official 21-plugin list (yazi-rs/plugins main), cross-checked against community recommendations. Selected after conflict/dependency analysis: smart-paste, jump-to-char, mime-ext. Deferred: diff/chmod/mactag/vcs-files/compress (usage-dependent), mount/rclone/piper/term-cwd/no-status/types/visual-pivot (low value for this repo).
+**Input**: User request to adopt high-value plugins from the official 21-plugin list (yazi-rs/plugins main), cross-checked against community recommendations. Selected after conflict/dependency analysis: smart-paste, jump-to-char, mime-ext.
 
 ## User Story — Plugin QoL upgrades with zero lost functionality (P1)
 
