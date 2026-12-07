@@ -48,6 +48,14 @@ on = "f"
 run = "plugin jump-to-char"
 desc = "Jump to the first file starting with the next typed char"
 
+# --- Search ---
+# Vim gf (goto file) chord for content search; rides the existing g chord
+# (gg/gh are already chords) so f stays on jump-to-char without key delay.
+[[mgr.prepend_keymap]]
+on = ["g", "f"]
+run = "plugin fg"
+desc = "Find file by content (ripgrep + fzf)"
+
 # --- Smart Filter ---
 # Shift+F keeps filtering available while lowercase f is taken by jump-to-char
 [[mgr.prepend_keymap]]
