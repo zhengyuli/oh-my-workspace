@@ -49,7 +49,7 @@ run = "plugin jump-to-char"
 desc = "Jump to the first file starting with the next typed char"
 
 # --- Smart Filter ---
-# Shift+F for filter mode (capital F avoids conflict with lowercase f)
+# Shift+F keeps filtering available while lowercase f is taken by jump-to-char
 [[mgr.prepend_keymap]]
 on = "F"
 run = "plugin smart-filter"

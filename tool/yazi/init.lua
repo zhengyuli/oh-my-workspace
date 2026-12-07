@@ -37,6 +37,10 @@ require("git"):setup {
 	order = 1500,
 }
 
+-- -----------------------------------------------------------------------------
+-- MIME Provider
+-- -----------------------------------------------------------------------------
+
 -- Fast MIME detection via extension database (replaces the preset file(1)
 -- fetcher). Requires BOTH setup calls: mime-ext swaps the fetchers, and
 -- mime-ext.local configures the database. fallback_file1 preserves accuracy:
