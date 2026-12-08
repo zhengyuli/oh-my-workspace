@@ -13,6 +13,7 @@
 --   - smart-filter:  Interactive filtering (key binding)
 --   - smart-paste:   Paste into the hovered directory (key binding)
 --   - jump-to-char:  Vim-style f<char> jump (key binding)
+--   - diff:          Diff selected vs hovered file (key binding)
 --   - mime-ext:      Fast extension-based MIME detection
 --   - toggle-pane:   Toggle preview pane (key binding)
 --   - yaziline:      Lualine-like status line

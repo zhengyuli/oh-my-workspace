@@ -64,11 +64,18 @@ run = "plugin smart-filter"
 desc = "Smart filter"
 
 # --- Toggle Pane ---
-# Shift+T toggles preview maximize (T is adjacent to tab-related keys)
+# Shift+T toggles preview maximize (T is adjacent to tab-related keys).
+# Tab mirrors dirvish TAB (subtree toggle): blow the preview up to fill
+# the window. Shadows the default Tab spot popup.
 [[mgr.prepend_keymap]]
 on = "T"
 run = "plugin toggle-pane max-preview"
 desc = "Maximize or restore preview pane"
+
+[[mgr.prepend_keymap]]
+on = "<Tab>"
+run = "plugin toggle-pane max-preview"
+desc = "Maximize or restore preview pane (dired TAB)"
 
 # --- Help ---
 [[mgr.prepend_keymap]]
@@ -114,3 +121,83 @@ desc = "Paste, overwriting existing files"
 on = "Y"
 run = "unyank"
 desc = "Clear copy marks"
+
+# Emacs kill-ring aliases mirroring the dired clipboard keys
+# (omw-explorer.el: M-w copy, M-k cut, C-y paste).
+[[mgr.prepend_keymap]]
+on = "<A-w>"
+run = "yank"
+desc = "Copy marked files (dired M-w)"
+
+[[mgr.prepend_keymap]]
+on = "<A-k>"
+run = "yank --cut"
+desc = "Cut marked files (dired M-k)"
+
+[[mgr.prepend_keymap]]
+on = "<C-y>"
+run = "plugin smart-paste"
+desc = "Paste copied files (dired C-y)"
+
+# --- File Operations ---
+# Keys mirror dired (omw-explorer.el): C-k deletes, d diffs, E touches,
+# B backs up. Shadowed default: d no longer trashes — trash lives on C-k
+# and D keeps the yazi default (permanent delete), since dired's
+# ediff-directories has no yazi counterpart.
+[[mgr.prepend_keymap]]
+on = "<C-k>"
+run = "remove"
+desc = "Trash selected files (dired C-k)"
+
+[[mgr.prepend_keymap]]
+on = "d"
+run = "plugin diff"
+desc = "Diff selected file against hovered (dired d)"
+
+# %s expands to the selected files (hovered fallback), shell-escaped by
+# yazi; touch accepts multiple args, backup loops one file at a time
+[[mgr.prepend_keymap]]
+on = "E"
+run = "shell 'touch %s'"
+desc = "Update timestamps (dired E)"
+
+[[mgr.prepend_keymap]]
+on = "B"
+run = "shell 'for f in %s; do cp -p \"$f\" \"$f.bak\"; done'"
+desc = "Backup selected files with .bak suffix (dired B)"
+
+# --- Path Copy ---
+# Declares the built-in c chord replacing dired's ;n/;N/;p
+# (dired-get-file-name); the ; prefix stays the non-blocking shell.
+[[mgr.prepend_keymap]]
+on = ["c", "f"]
+run = "copy filename"
+desc = "Copy bare filename (dired ;n)"
+
+[[mgr.prepend_keymap]]
+on = ["c", "c"]
+run = "copy path"
+desc = "Copy full path (dired ;N)"
+
+[[mgr.prepend_keymap]]
+on = ["c", "d"]
+run = "copy dirpath"
+desc = "Copy directory path (dired ;p)"
+
+# --- Navigation Extras ---
+# M-< / M-> jump to first/last entry, M-o toggles hidden files,
+# mirroring dired's goto-line and omit-mode keys.
+[[mgr.prepend_keymap]]
+on = "<A-<>"
+run = "arrow top"
+desc = "Go to top (dired M-<)"
+
+[[mgr.prepend_keymap]]
+on = "<A->>"
+run = "arrow bot"
+desc = "Go to bottom (dired M->)"
+
+[[mgr.prepend_keymap]]
+on = "<A-o>"
+run = "hidden toggle"
+desc = "Toggle hidden files (dired M-o)"
