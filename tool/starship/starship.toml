@@ -43,13 +43,21 @@ read_only = " 󰌾"
 [hostname]
 ssh_symbol = "󰣇 "
 
-# Use memory chip icon for memory usage display
+# Disabled by default in starship — without this line the ✕ never
+# renders on a failed command (verified: STARSHIP_STATUS=1 showed nothing)
+[status]
+disabled = false
+symbol = "✕ "
+
+# RAM usage appears only above the 75% threshold; enabled so the 󰍛
+# symbol override actually has an effect
 [memory_usage]
+disabled = false
 symbol = "󰍛 "
 
-# Use heavy ballot x for command failure indicator
-[status]
-symbol = "✕ "
+# Warn sooner on slow commands (default 2000ms)
+[cmd_duration]
+min_time = 1000
 
 # Builtin time module replaces the previous two custom date(1) modules:
 # zero subprocess per render (customs cost ~95ms every prompt), single
@@ -59,6 +67,19 @@ disabled = false
 format = '[$time]($style)'
 time_format = '%Y-%m-%d %H:%M:%S'
 style = "#bd93f9"
+
+# -----------------------------------------------------------------------------
+# Custom Modules
+# -----------------------------------------------------------------------------
+
+# Proxy indicator: one subprocess per render (when=true is boolean and
+# spawns nothing; the test lives inside command). Empty output renders
+# as nothing, hiding the module when https_proxy is unset.
+[custom.proxy]
+command = 'test -n "$https_proxy" && echo ""'
+when = true
+format = '[$output]($style)'
+style = "bold cyan"
 
 # -----------------------------------------------------------------------------
 # OS Symbols
@@ -82,9 +103,6 @@ Unknown = " "
 # -----------------------------------------------------------------------------
 # Cloud & DevOps
 # -----------------------------------------------------------------------------
-
-[aws]
-symbol = " "
 
 [docker_context]
 symbol = " "
