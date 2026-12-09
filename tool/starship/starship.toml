@@ -29,15 +29,18 @@
 # Extend timeout for slow commands (default 500ms)
 command_timeout = 2000
 
-# Root prompt format: builtin time module inlined after $all, proxy
-# indicator pinned last (before the input line); a true right-side
-# RPROMPT would be overwritten by long typed commands.
+# Root prompt format: $fill pushes the Apple indicator + time to the
+# line's right edge — unlike right_format/RPROMPT this rides the main
+# prompt channel, so long typed commands never overwrite it.
 # Must stay ABOVE the first [table] — a root key after any table header
 # becomes a key of that table (tomllib calls this class of bug "silent").
-format = '$all${custom.apple-proxy}${custom.apple}$time$line_break$character'
+format = '$all$fill${custom.apple-proxy}${custom.apple}$time$line_break$character'
 
 # Use lock icon to mark read-only directories
 [directory]
+# One extra level over the default 3 — repo paths nest (tool/starship…)
+truncation_length = 4
+truncation_symbol = "…/"
 read_only = " 󰌾"
 
 # Use NixOS icon for SSH hostname indicator
