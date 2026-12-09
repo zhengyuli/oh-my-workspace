@@ -78,7 +78,11 @@ style = "#bd93f9"
 [custom.proxy]
 command = 'test -n "$https_proxy" && echo ""'
 when = true
-format = '[$output]($style)'
+# Conditional group: with empty $output the whole "glyph + space" group
+# disappears (a plain style group would still render its literal space);
+# output trailing spaces would be trimmed by starship, so the space
+# cannot live in the command
+format = '[($output )]($style)'
 style = "bold cyan"
 
 # -----------------------------------------------------------------------------
