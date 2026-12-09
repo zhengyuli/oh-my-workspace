@@ -29,11 +29,12 @@
 # Extend timeout for slow commands (default 500ms)
 command_timeout = 2000
 
-# Root prompt format: builtin time module inlined after $all (a true
-# right-side RPROMPT would be overwritten by long typed commands).
+# Root prompt format: builtin time module inlined after $all, proxy
+# indicator pinned last (before the input line); a true right-side
+# RPROMPT would be overwritten by long typed commands.
 # Must stay ABOVE the first [table] — a root key after any table header
 # becomes a key of that table (tomllib calls this class of bug "silent").
-format = '$all$time$line_break$character'
+format = '$all$time${custom.proxy}$line_break$character'
 
 # Use lock icon to mark read-only directories
 [directory]
@@ -54,6 +55,10 @@ symbol = "✕ "
 [memory_usage]
 disabled = false
 symbol = "󰍛 "
+# Explicit RAM/SWAP labels — the bare "x | y" was ambiguous; the default
+# "via" prefix is dropped since the labels already carry the meaning.
+# Conditional group drops " | SWAP" when no swap is reported
+format = '$symbol[RAM $ram( | SWAP $swap)]($style) '
 
 # Warn sooner on slow commands (default 2000ms)
 [cmd_duration]
@@ -76,13 +81,13 @@ style = "#bd93f9"
 # spawns nothing; the test lives inside command). Empty output renders
 # as nothing, hiding the module when https_proxy is unset.
 [custom.proxy]
-command = 'test -n "$https_proxy" && echo ""'
+command = 'test -n "$https_proxy" && echo ""'
 when = true
-# Conditional group: with empty $output the whole "glyph + space" group
-# disappears (a plain style group would still render its literal space);
-# output trailing spaces would be trimmed by starship, so the space
-# cannot live in the command
-format = '[($output )]($style)'
+# Conditional group: with empty $output the whole "space + glyph + space"
+# group disappears (a plain style group would still render its literal
+# space); output trailing spaces would be trimmed by starship, so the
+# spaces cannot live in the command
+format = '[( $output )]($style)'
 style = "bold cyan"
 
 # -----------------------------------------------------------------------------
