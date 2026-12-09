@@ -34,7 +34,7 @@ command_timeout = 2000
 # RPROMPT would be overwritten by long typed commands.
 # Must stay ABOVE the first [table] — a root key after any table header
 # becomes a key of that table (tomllib calls this class of bug "silent").
-format = '$all$time${custom.proxy}$line_break$character'
+format = '$all${custom.apple-proxy}${custom.apple}$time$line_break$character'
 
 # Use lock icon to mark read-only directories
 [directory]
@@ -58,7 +58,7 @@ symbol = "󰍛 "
 # Explicit RAM/SWAP labels — the bare "x | y" was ambiguous; the default
 # "via" prefix is dropped since the labels already carry the meaning.
 # Conditional group drops " | SWAP" when no swap is reported
-format = '$symbol[RAM $ram( | SWAP $swap)]($style) '
+format = '$symbol[RAM $ram]($style) '
 
 # Warn sooner on slow commands (default 2000ms)
 [cmd_duration]
@@ -77,37 +77,23 @@ style = "#bd93f9"
 # Custom Modules
 # -----------------------------------------------------------------------------
 
-# Proxy indicator: one subprocess per render (when=true is boolean and
-# spawns nothing; the test lives inside command). Empty output renders
-# as nothing, hiding the module when https_proxy is unset.
-[custom.proxy]
-command = 'test -n "$https_proxy" && echo ""'
-when = true
-# Conditional group: with empty $output the whole "space + glyph + space"
-# group disappears (a plain style group would still render its literal
-# space); output trailing spaces would be trimmed by starship, so the
-# spaces cannot live in the command
-format = '[( $output )]($style)'
+# Apple icon doubles as the proxy indicator: cyan while https_proxy is
+# set, default color otherwise. Two mutually exclusive modules own the
+# same glyph because per-module styles are static and unsafe_no_escape
+# does not survive rendering in 1.25.1 (printf ESC verified stripped).
+# `when` strings are the only cost (2 spawns); command is omitted so
+# the glyph comes from `symbol` with no extra subprocess.
+[custom.apple-proxy]
+symbol = ""
+when = 'test -n "$https_proxy"'
 style = "bold cyan"
+format = '[$symbol]($style) '
 
-# -----------------------------------------------------------------------------
-# OS Symbols
-# -----------------------------------------------------------------------------
-
-[os]
-disabled = false
-
-[os.symbols]
-Macos = " "
-Linux = " "
-Windows = "󰍲 "
-Ubuntu = " "
-Debian = " "
-Fedora = " "
-Arch = " "
-Alpine = " "
-Android = " "
-Unknown = " "
+[custom.apple]
+symbol = ""
+when = 'test -z "$https_proxy"'
+style = "default"
+format = '[$symbol]($style) '
 
 # -----------------------------------------------------------------------------
 # Cloud & DevOps
