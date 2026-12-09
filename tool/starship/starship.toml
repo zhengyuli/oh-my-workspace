@@ -13,7 +13,7 @@
 #   2026-03-24 21:30 zhengyu li <lizhengyu419@outlook.com> created.
 #
 # Commentary:
-#   Cross-shell prompt with Nerd Font symbols and custom date/time modules.
+#   Cross-shell prompt with Nerd Font symbols and builtin time module.
 #
 # References:
 #   1. Starship Docs: https://starship.rs/config/
@@ -29,10 +29,11 @@
 # Extend timeout for slow commands (default 500ms)
 command_timeout = 2000
 
-# Root prompt format: custom date/time modules on the right.
+# Root prompt format: builtin time module inlined after $all (a true
+# right-side RPROMPT would be overwritten by long typed commands).
 # Must stay ABOVE the first [table] — a root key after any table header
 # becomes a key of that table (tomllib calls this class of bug "silent").
-format = '$all${custom.rdate}${custom.rtime}$line_break$character'
+format = '$all$time$line_break$character'
 
 # Use lock icon to mark read-only directories
 [directory]
@@ -50,25 +51,14 @@ symbol = "󰍛 "
 [status]
 symbol = "✕ "
 
-# Disable built-in time (replaced by custom rdate/rtime modules)
+# Builtin time module replaces the previous two custom date(1) modules:
+# zero subprocess per render (customs cost ~95ms every prompt), single
+# color trade-off accepted. Kept after $all via the root format above.
 [time]
-disabled = true
-
-# -----------------------------------------------------------------------------
-# Custom Modules
-# -----------------------------------------------------------------------------
-
-[custom.rdate]
-command = "date '+%Y-%m-%d'"
-format = '[Time:$output/]($style)'
+disabled = false
+format = '[$time]($style)'
+time_format = '%Y-%m-%d %H:%M:%S'
 style = "#bd93f9"
-when = "true"
-
-[custom.rtime]
-command = "date '+%H:%M:%S'"
-format = '[$output]($style)'
-style = "#8be9fd"
-when = "true"
 
 # -----------------------------------------------------------------------------
 # OS Symbols
