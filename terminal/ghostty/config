@@ -225,10 +225,9 @@ keybind = super+shift+left=move_tab:-1
 keybind = super+shift+right=move_tab:1
 
 # --- Quick Terminal ---
-# Single global binding (Cmd+backtick): summons the slide-out overlay
-# from any application. Note it replaces the macOS Cmd+backtick
-# "switch windows of current app" shortcut system-wide.
-keybind = global:super+grave_accent=toggle_quick_terminal
+# Single global binding on Cmd+Shift+L — summons the slide-out overlay
+# from any application, not just when Ghostty is focused.
+keybind = global:super+shift+l=toggle_quick_terminal
 
 # --- Passthrough ---
 # Let zsh handle these directly
