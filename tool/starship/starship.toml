@@ -29,6 +29,9 @@
 
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# git on large/networked repos exceeded the 500ms default (WARN logs)
+command_timeout = 5000
+
 # Two-layer layout: repo context on the left, clock + proxy LED pushed to
 # the right edge via $fill (main prompt channel — no RPROMPT overwrite).
 # Must stay ABOVE the first [table] — a root key after any table header
@@ -61,26 +64,27 @@ palette = 'catppuccin_mocha'
 # One extra level over the default 3 — repo paths nest (tool/starship…)
 truncation_length = 4
 truncation_symbol = "…/"
-format = "[$path]($style) "
-style = "bold peach"
+# Powerline pill: blue segment chained into the yellow git segment
+format = "(fg:blue)[ $path ](fg:crust bg:blue)(fg:blue bg:yellow)"
+style = "fg:crust bg:blue"
 
 [git_branch]
 symbol = ""
-format = "[$symbol $branch]($style) "
-style = "fg:yellow"
+format = "[ $symbol $branch ](fg:crust bg:yellow)(fg:yellow)"
+style = "fg:crust bg:yellow"
 
 # Dirty-tree glyphs only; counts stay visible ahead/behind
 [git_status]
-format = "[$all_status$ahead_behind]($style) "
-style = "fg:red"
+format = "[($all_status$ahead_behind )](fg:crust bg:yellow)"
+style = "fg:crust bg:yellow"
 
 # RAM pill only above 75%; SWAP display dropped by design
 [memory_usage]
 disabled = false
 threshold = 75
 symbol = "󰍛"
-format = "[$symbol RAM $ram]($style) "
-style = "fg:overlay0"
+format = "[ $symbol RAM $ram]($style) "
+style = "fg:teal"
 
 # Invisible space fill — the default "." symbol paints black dots
 # across the line middle; a space keeps right-edge alignment clean
@@ -91,20 +95,20 @@ symbol = " "
 [cmd_duration]
 min_time = 1000
 format = "[ $duration]($style) "
-style = "fg:yellow"
+style = "bold fg:peach"
 
 # Failure marker next to the context line; renders only on non-zero exit
 [status]
 disabled = false
 symbol = "✕"
-format = "[$symbol$status]($style) "
-style = "bold red"
+format = "[ $symbol$status ](fg:crust bg:red)"
+style = "fg:crust bg:red"
 
 [time]
 disabled = false
 time_format = "%m-%d %H:%M:%S"
-format = "[$time]($style)"
-style = "fg:overlay0"
+format = "(fg:surface0)[ $time ](fg:lavender bg:surface0)(fg:surface0)"
+style = "fg:lavender bg:surface0"
 
 # Big Apple glyph (nf-md-apple, verified in SauceCodePro) closes the
 # left prompt group and doubles as the proxy indicator: sky (cyan)
@@ -118,15 +122,15 @@ style = "fg:overlay0"
 # static, so the state selects the module.
 [env_var.https_proxy]
 disabled = false
-symbol = "󰀵"
-format = "[$symbol]($style)"
-style = "bold sky"
+symbol = ""
+style = "fg:crust bg:red"
+format = "(fg:red)[ $symbol ](fg:crust bg:red)(fg:red)"
 
 [custom.apple]
-symbol = "󰀵"
+symbol = ""
 when = 'test -z "$https_proxy"'
-style = "fg:overlay0"
-format = "[$symbol]($style)"
+style = "fg:overlay0 bg:surface0"
+format = "(fg:surface0)[ $symbol ](fg:overlay0 bg:surface0)(fg:surface0)"
 
 # Conditional-context modules — invisible locally, present when it
 # matters: user only for root, host only over SSH, git rebase/merge
@@ -143,8 +147,8 @@ format = "[$hostname]($style) "
 style = "fg:sapphire"
 
 [git_state]
-format = "[$state( $progress_current/$progress_total)]($style) "
-style = "bold red"
+format = "[ $state( $progress_current/$progress_total)](fg:crust bg:yellow)"
+style = "fg:crust bg:yellow"
 
 [jobs]
 symbol = ""
