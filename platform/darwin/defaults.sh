@@ -86,7 +86,6 @@ readonly DOCK_AUTOHIDE_NO_ANIMATION=0
 readonly STRING_ENCODING_UTF8=4
 
 # --- TextEdit ---
-readonly PLAIN_TEXT_MODE=0
 readonly TEXT_ENCODING_UTF8=4
 
 # --- App Store ---
@@ -248,6 +247,13 @@ _finder() {
   defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
   defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 
+  # Disable the warning when changing a file extension (dev workflow: renames
+  # are intentional, not accidents)
+  defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
+
+  # Disable the warning before emptying the Trash
+  defaults write com.apple.finder WarnOnEmptyTrash -bool false
+
   # Automatically open a new Finder window when a volume is mounted
   defaults write com.apple.frameworks.diskimages auto-open-ro-root -bool true
   defaults write com.apple.frameworks.diskimages auto-open-rw-root -bool true
@@ -359,8 +365,10 @@ _time_machine() {
 _textedit() {
   printf 'Setting TextEdit preferences...\n'
 
-  # Plain text mode + UTF-8 by default
-  defaults write com.apple.TextEdit RichText -int "${PLAIN_TEXT_MODE}"
+  # Plain text mode + UTF-8 by default (RichText is a boolean domain —
+  # -int 0 stored an integer the pref may not honor; community canon
+  # on macos-defaults.com and mathiasbynens uses -bool false)
+  defaults write com.apple.TextEdit RichText -bool false
   defaults write com.apple.TextEdit PlainTextEncoding -int "${TEXT_ENCODING_UTF8}"
   defaults write com.apple.TextEdit PlainTextEncodingForWrite -int "${TEXT_ENCODING_UTF8}"
 }
