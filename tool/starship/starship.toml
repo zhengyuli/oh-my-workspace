@@ -13,6 +13,8 @@
 #   2026-03-24 21:30 zhengyu li <lizhengyu419@outlook.com> created.
 #   2026-12-10 20:00 zhengyu li <lizhengyu419@outlook.com> rebuilt from the
 #     official catppuccin-powerline preset.
+#   2026-12-10 22:00 zhengyu li <lizhengyu419@outlook.com> flattened the
+#     pills to colored text with a per-element Mocha hue.
 #   2026-12-10 21:00 zhengyu li <lizhengyu419@outlook.com> simplified to a
 #     flat two-layer layout on the Mocha palette: line 1 = repo context
 #     (left) and clock/proxy LED (right), line 2 = input character.
@@ -64,26 +66,25 @@ palette = 'catppuccin_mocha'
 # One extra level over the default 3 — repo paths nest (tool/starship…)
 truncation_length = 4
 truncation_symbol = "…/"
-# Powerline pill: blue segment chained into the yellow git segment
-format = "(fg:blue)[ $path ](fg:crust bg:blue)(fg:blue bg:yellow)"
-style = "fg:crust bg:blue"
+format = "[$path]($style) "
+style = "bold fg:peach"
 
 [git_branch]
 symbol = ""
-format = "[ $symbol $branch ](fg:crust bg:yellow)(fg:yellow)"
-style = "fg:crust bg:yellow"
+format = "[$symbol $branch]($style) "
+style = "fg:mauve"
 
 # Dirty-tree glyphs only; counts stay visible ahead/behind
 [git_status]
-format = "[($all_status$ahead_behind )](fg:crust bg:yellow)"
-style = "fg:crust bg:yellow"
+format = "[$all_status$ahead_behind]($style) "
+style = "fg:red"
 
 # RAM pill only above 75%; SWAP display dropped by design
 [memory_usage]
 disabled = false
 threshold = 75
 symbol = "󰍛"
-format = "[ $symbol RAM $ram]($style) "
+format = "[$symbol RAM $ram]($style) "
 style = "fg:teal"
 
 # Invisible space fill — the default "." symbol paints black dots
@@ -95,20 +96,20 @@ symbol = " "
 [cmd_duration]
 min_time = 1000
 format = "[ $duration]($style) "
-style = "bold fg:peach"
+style = "fg:yellow"
 
 # Failure marker next to the context line; renders only on non-zero exit
 [status]
 disabled = false
 symbol = "✕"
-format = "[ $symbol$status ](fg:crust bg:red)"
-style = "fg:crust bg:red"
+format = "[$symbol$status]($style) "
+style = "bold fg:red"
 
 [time]
 disabled = false
 time_format = "%m-%d %H:%M:%S"
-format = "(fg:surface0)[ $time ](fg:lavender bg:surface0)(fg:surface0)"
-style = "fg:lavender bg:surface0"
+format = "[$time]($style)"
+style = "fg:overlay0"
 
 # Big Apple glyph (nf-md-apple, verified in SauceCodePro) closes the
 # left prompt group and doubles as the proxy indicator: sky (cyan)
@@ -123,14 +124,14 @@ style = "fg:lavender bg:surface0"
 [env_var.https_proxy]
 disabled = false
 symbol = ""
-style = "fg:crust bg:red"
-format = "(fg:red)[ $symbol ](fg:crust bg:red)(fg:red)"
+format = "[$symbol]($style)"
+style = "bold fg:sky"
 
 [custom.apple]
 symbol = ""
 when = 'test -z "$https_proxy"'
-style = "fg:overlay0 bg:surface0"
-format = "(fg:surface0)[ $symbol ](fg:overlay0 bg:surface0)(fg:surface0)"
+format = "[$symbol]($style)"
+style = "fg:overlay0"
 
 # Conditional-context modules — invisible locally, present when it
 # matters: user only for root, host only over SSH, git rebase/merge
@@ -147,8 +148,8 @@ format = "[$hostname]($style) "
 style = "fg:sapphire"
 
 [git_state]
-format = "[ $state( $progress_current/$progress_total)](fg:crust bg:yellow)"
-style = "fg:crust bg:yellow"
+format = "[$state( $progress_current/$progress_total)]($style) "
+style = "bold fg:red"
 
 [jobs]
 symbol = ""
@@ -170,15 +171,15 @@ style = "fg:green"
 
 [bun]
 format = "[$symbol( $version)]($style) "
-style = "fg:green"
+style = "fg:peach"
 
 [python]
 format = "[$symbol( $version)(\\(#$virtualenv\\))]($style) "
-style = "fg:green"
+style = "fg:yellow"
 
 [docker_context]
 format = "[$symbol( $context)]($style) "
-style = "fg:green"
+style = "fg:blue"
 
 # -----------------------------------------------------------------------------
 # Palette — Catppuccin Mocha
