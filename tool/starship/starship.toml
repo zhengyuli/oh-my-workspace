@@ -36,6 +36,11 @@ command_timeout = 2000
 # becomes a key of that table (tomllib calls this class of bug "silent").
 format = '$all$fill${custom.apple-proxy}${custom.apple}$time$line_break$character'
 
+# Invisible space fill — default symbol "." paints a row of black dots
+# across the line's middle; a space keeps the right-edge alignment clean
+[fill]
+symbol = " "
+
 # Use lock icon to mark read-only directories
 [directory]
 # One extra level over the default 3 — repo paths nest (tool/starship…)
