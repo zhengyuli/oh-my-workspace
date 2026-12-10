@@ -23,6 +23,15 @@
 # =============================================================================
 
 # -----------------------------------------------------------------------------
+# Taps
+# -----------------------------------------------------------------------------
+# Third-party taps must be trusted with `brew trust --formula <tap>`
+# before brew bundle can load their formulae (brew 5.x security gate).
+
+tap "laishulu/homebrew"
+tap "oven-sh/bun"
+
+# -----------------------------------------------------------------------------
 # Development & Testing
 # -----------------------------------------------------------------------------
 # Bash/Zsh test framework
@@ -188,8 +197,7 @@ brew "btop"
 brew "coreutils"
 # Simplified man pages
 brew "tldr"
-# macOS input source manager
-tap "laishulu/homebrew"
+# macOS input source manager (tap declared in the Taps section above)
 brew "laishulu/homebrew/macism"
 # Deep clean and optimize your Mac
 brew "mole"
@@ -198,7 +206,7 @@ brew "mole"
 # Language Runtimes & Modern Toolchain
 # -----------------------------------------------------------------------------
 # Bun -- JavaScript/TypeScript runtime + package manager
-tap "oven-sh/bun"
+# (tap declared in the Taps section above)
 brew "oven-sh/bun/bun"
 
 # uv -- Python package manager (replaces pyenv/pip)
