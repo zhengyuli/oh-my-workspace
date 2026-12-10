@@ -34,16 +34,20 @@
 # Must stay ABOVE the first [table] — a root key after any table header
 # becomes a key of that table (tomllib calls this class of bug "silent").
 format = """
+$username\
+$hostname\
 $directory\
 $git_branch\
+$git_state\
 $git_status\
 $memory_usage\
 $cmd_duration\
-$status\
+$jobs\
 $fill\
 $time\
-${custom.apple-proxy}\
+${env_var.https_proxy}\
 ${custom.apple}\
+$status\
 $line_break\
 $character"""
 
@@ -106,17 +110,45 @@ style = "fg:overlay0"
 # is set, overlay0 (dim) otherwise. Two mutually exclusive modules own the
 # glyph — per-module styles are static; command omitted, glyph comes from
 # `symbol` (no subprocess beyond the two `when` checks).
-[custom.apple-proxy]
+# Apple icon doubles as the proxy indicator via the built-in env_var
+# module (zero subprocess — env read directly): sky (cyan) while
+# https_proxy is set, overlay0 (dim) otherwise via the custom sibling.
+# Two mutually exclusive owners of the glyph; per-module styles are
+# static, so the state selects the module.
+[env_var.https_proxy]
+disabled = false
 symbol = ""
-when = 'test -n "$https_proxy"'
-style = "bold sky"
 format = "[$symbol]($style)"
+style = "bold sky"
 
 [custom.apple]
 symbol = ""
 when = 'test -z "$https_proxy"'
 style = "fg:overlay0"
 format = "[$symbol]($style)"
+
+# Conditional-context modules — invisible locally, present when it
+# matters: user only for root, host only over SSH, git rebase/merge
+# state, background jobs. Formats keep the flat muted style.
+[username]
+show_always = false
+style_user = "fg:yellow"
+style_root = "bold fg:red"
+format = "[ $user]($style) "
+
+[hostname]
+ssh_only = true
+format = "[$hostname]($style) "
+style = "fg:sapphire"
+
+[git_state]
+format = "[$state( $progress_current/$progress_total)]($style) "
+style = "bold red"
+
+[jobs]
+symbol = ""
+format = "[$symbol$number]($style) "
+style = "fg:sapphire"
 
 [character]
 success_symbol = "[❯](bold fg:green)"
