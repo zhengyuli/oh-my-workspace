@@ -79,6 +79,10 @@ export GOPATH="${GOPATH:-$XDG_DATA_HOME/go}"
 # Bun -- https://github.com/oven-sh/bun/issues/1678
 export BUN_INSTALL="${BUN_INSTALL:-$XDG_DATA_HOME/bun}"
 
+# Install cache redirect: bunfig's [install.cache] dir cannot expand ~ or
+# $VAR (bun treats them literally), so the XDG cache lives here instead.
+export BUN_INSTALL_CACHE_DIR="$XDG_CACHE_HOME/bun/install/cache"
+
 export CARGO_HOME="${CARGO_HOME:-$XDG_DATA_HOME/cargo}"
 export RUSTUP_HOME="${RUSTUP_HOME:-$XDG_DATA_HOME/rustup}"
 

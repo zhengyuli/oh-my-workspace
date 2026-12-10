@@ -13,8 +13,11 @@
 #   2026-03-17 00:00 zhengyu li <lizhengyu419@outlook.com> created.
 #
 # Commentary:
-#   Bun runtime global config. Redirects install cache to XDG cache dir.
-#   XDG: Native support (no BUN_* env overrides needed)
+#   Bun runtime global config for package-manager commands only (bun
+#   install/add/pm/bunx read the global file; runtime does not).
+#   Global location: $XDG_CONFIG_HOME/.bunfig.toml (officially supported).
+#   Cache relocation lives in 00-env.zsh (BUN_INSTALL_CACHE_DIR) — bun
+#   does NOT expand ~ or $VAR in bunfig paths (verified empirically).
 #
 # References:
 #   1. Bun Config Docs: https://bun.sh/docs/runtime/bunfig
@@ -35,7 +38,3 @@ telemetry = false
 # Ensures reproducible installs without relying solely on lockfile.
 [install]
 exact = true
-
-# Redirect to XDG cache dir so ~/.bun stays clean and follows XDG spec
-[install.cache]
-dir = "~/.cache/bun/install/cache"
