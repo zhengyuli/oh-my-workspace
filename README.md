@@ -40,7 +40,6 @@ That's it. Your development environment is ready.
 - **Powerful Search** — ripgrep, fd, fzf, and eza for file operations
 - **Language Runtimes** — Pre-configured for Python (uv), TypeScript (bun), Go, and Rust
 - **Git Workflow** — git + lazygit + git-delta + GPG signing support
-- **AI Agent Configs** — Claude Code setup with pre-setup automation
 - **One-Command Setup** — `./setup.sh install --all` handles everything
 - **Clean Symlinks** — Built-in symlink engine manages dotfiles without cluttering `$HOME`
 - **Fully Tested** — 336 BATS tests verify all shell modules and setup scripts
@@ -123,12 +122,10 @@ oh-my-workspace/
 ├── LICENSE
 ├── README.md
 │
-├── agent/             # AI coding agent configs
-│   └── claude/           # Claude Code setup (pre-setup.sh, setup.md)
 │
-├── tests/                # BATS test suite (336 tests)
+├── tests/                # BATS test suite (300 tests)
 │   ├── zsh-helper.bash   # Shared zsh test utilities
-│   ├── mocks/            # Mock dirs (setup/, pre-setup/, zsh/)
+│   ├── mocks/            # Mock dirs (setup/, zsh/)
 │   ├── *.bats           # Test files (the only test entries)
 │   ├── helpers/          # Invoked helpers (bats load libs, elisp scanner)
 │   └── mocks/            # Command mock scripts
@@ -519,7 +516,6 @@ Tests use BATS as the orchestrator with zsh subprocesses for zsh-specific module
 | File | Tests | Module |
 |------|-------|--------|
 | `setup.bats` | 79 | `setup.sh` (symlink engine, commands, validation) |
-| `pre-setup.bats` | 42 | `agent/claude/pre-setup.sh` (Claude Code setup) |
 | `zsh-env.bats` | 6 | `.zshenv` (XDG bootstrap) |
 | `zsh-00-env.bats` | 24 | `00-env.zsh` (environment variables) |
 | `zsh-05-path.bats` | 13 | `05-path.zsh` (PATH/FPATH) |

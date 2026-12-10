@@ -163,7 +163,6 @@ bats --verbose-run tests/
 - `tests/helpers/elisp-syntax-check.el` — elisp sexp scanner, invoked by `emacs --batch` under the bats suite
 - `tests/mocks/zsh/` — mock scripts for zsh tests (brew, starship, fzf, uv, zoxide, defaults, etc.)
 - `tests/mocks/setup/` — mock scripts for setup.sh tests (curl, uname, etc.)
-- `tests/mocks/pre-setup/` — mock scripts for pre-setup.sh tests (bunx, claude, jq, sw_vers)
 
 **Adding tests for a new zsh module**:
 1. Create `tests/zsh-<NN>-<name>.bats`
@@ -185,7 +184,7 @@ bash -n setup.sh
 bash -n platform/darwin/defaults.sh
 
 # Bash lint (POSIX-compatible scripts only)
-shellcheck setup.sh agent/claude/pre-setup.sh platform/darwin/defaults.sh
+shellcheck setup.sh platform/darwin/defaults.sh
 
 # Zsh syntax check (shellcheck has poor zsh support)
 zsh -n shell/zsh/conf.d/*.zsh
@@ -200,9 +199,9 @@ git config --list --show-origin
 
 ## Health Stack
 
-- shell: shellcheck setup.sh platform/darwin/defaults.sh agent/claude/pre-setup.sh
+- shell: shellcheck setup.sh platform/darwin/defaults.sh
 - test: bats tests/
-- bash-syntax: bash -n setup.sh platform/darwin/defaults.sh agent/claude/pre-setup.sh
+- bash-syntax: bash -n setup.sh platform/darwin/defaults.sh
 - zsh-syntax: zsh -n shell/zsh/conf.d/*.zsh
 
 ## Quick Reference
@@ -211,7 +210,6 @@ git config --list --show-origin
 |-------------------|------------------------------------------|
 | First-time setup  | See Getting Started section above        |
 | Prerequisites     | Xcode CLI Tools + Homebrew               |
-| Claude Code setup | See `agent/claude/setup.md` (8 plugins, 6 MCP servers, 30+ gstack skills, RTK, claude-hud) |
 | Full setup        | `./setup.sh install --all`               |
 | Link package      | `./setup.sh install <package>`           |
 | Relink            | `./setup.sh install --force <package>`   |

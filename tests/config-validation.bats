@@ -287,11 +287,6 @@ with open(sys.argv[1]) as f:
   (( status == 0 ))
 }
 
-@test "pre-setup.sh passes bash -n syntax check" {
-  run bash -n "${REPO_ROOT}/agent/claude/pre-setup.sh"
-  (( status == 0 ))
-}
-
 @test "defaults.sh passes bash -n syntax check" {
   run bash -n "${REPO_ROOT}/platform/darwin/defaults.sh"
   (( status == 0 ))

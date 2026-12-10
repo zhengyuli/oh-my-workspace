@@ -29,7 +29,7 @@ Every change to shell behavior MUST be verified by the BATS suite
 (`bats tests/`). Zsh modules MUST be tested through `zsh -c` subprocesses with
 isolated `$HOME`, mocked PATH, and no network access. External tools called by
 modules MUST have mocks in `tests/mocks/`. Bash scripts (`setup.sh`,
-`pre-setup.sh`, `defaults.sh`) MUST remain sourceable — guarded by
+`defaults.sh`) MUST remain sourceable — guarded by
 `BASH_SOURCE[0]` — so their functions are unit-testable. A change that cannot
 be exercised by the existing test architecture needs a design change, not a
 test exemption.
@@ -75,7 +75,7 @@ evidence.
 All gates MUST pass before a change is considered complete:
 
 1. Syntax: `bash -n setup.sh`, `bash -n platform/darwin/defaults.sh`,
-   `bash -n agent/claude/pre-setup.sh`, `zsh -n shell/zsh/conf.d/*.zsh`
+   `zsh -n shell/zsh/conf.d/*.zsh`
 2. Lint: `shellcheck` on POSIX-compatible bash scripts only
 3. Tests: `bats tests/` (full suite) or the specific module's test file
    during iteration

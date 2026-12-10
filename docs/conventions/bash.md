@@ -6,8 +6,8 @@ Bash-specific features and universal shell practices.
 ## Scope
 
 Applies to all bash scripts in the repository: `setup.sh`,
-`platform/darwin/defaults.sh`, `agent/claude/pre-setup.sh`, and BATS
-test files under `tests/` (which are bash). Sourced libraries follow
+`platform/darwin/defaults.sh`, and BATS test files under `tests/`
+(which are bash). Sourced libraries follow
 the same rules minus the shebang (see below).
 
 ## File Header
