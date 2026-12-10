@@ -225,10 +225,9 @@ keybind = super+shift+left=move_tab:-1
 keybind = super+shift+right=move_tab:1
 
 # --- Quick Terminal ---
-# In-app binding plus a global one — the global variant works from any
-# application (system-wide Spotlight-style overlay), at the cost of
-# reserving Cmd+backtick system-wide.
-keybind = super+shift+l=toggle_quick_terminal
+# Single global binding (Cmd+backtick): summons the slide-out overlay
+# from any application. Note it replaces the macOS Cmd+backtick
+# "switch windows of current app" shortcut system-wide.
 keybind = global:super+grave_accent=toggle_quick_terminal
 
 # --- Passthrough ---
