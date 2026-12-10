@@ -170,8 +170,8 @@ _run_indented() {
   local rc=0
   local tmp_out
   local tmp_err
-  tmp_out=$(mktemp)
-  tmp_err=$(mktemp)
+  tmp_out=$(mktemp "/tmp/omw-setup-$$.XXXXXX")
+  tmp_err=$(mktemp "/tmp/omw-setup-$$.XXXXXX")
 
   if [[ -z "${tmp_out}" || -z "${tmp_err}" ]]; then
     log_err "mktemp failed in _run_indented"
@@ -248,7 +248,6 @@ _is_valid_pkg() {
   done
   return 1
 }
-
 
 # Resolve a short package name ("zsh") to its full PKG_ALL path.
 # Prints the full path, or nothing when no match exists (caller treats
@@ -418,7 +417,7 @@ _install_homebrew() {
   log_info "Installing Homebrew..."
   local -r url='https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh'
   local installer
-  installer="$(mktemp)"
+  installer="$(mktemp "/tmp/omw-setup-$$.XXXXXX")"
 
   if [[ -z "${installer}" ]]; then
     log_err "mktemp failed"
@@ -488,7 +487,7 @@ _ensure_homebrew_version() {
 
   local -r uninstall_url='https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh'
   local uninstaller
-  uninstaller="$(mktemp)"
+  uninstaller="$(mktemp "/tmp/omw-setup-$$.XXXXXX")"
 
   if [[ -z "${uninstaller}" ]]; then
     log_err "mktemp failed"
@@ -862,11 +861,15 @@ _collect_links() {
   _LINK_SRCS=()
   _LINK_DESTS=()
 
-  local var_name
-  var_name="$(_pkg_links_var "${pkg}")"
+  local -r var_name="$(_pkg_links_var "${pkg}")"
 
-  local -a links
-  eval "links=(\"\${${var_name}[@]}\")" 2>/dev/null || return 1
+  # Nameref binds directly to the registry array; an unknown package
+  # (no registry array) leaves the nameref unset — caught below.
+  local -n links_ref="${var_name}"
+  if [[ -z "${links_ref+x}" ]]; then
+    return 1
+  fi
+  local -a links=("${links_ref[@]}")
   if (( ${#links[@]} == 0 )); then
     return 1
   fi
@@ -1258,8 +1261,10 @@ _health_tool_for() {
     terminal/ghostty)
       printf 'ghostty:ghostty:/Applications/Ghostty.app/Contents/MacOS/ghostty'
       ;;
+    tool/bat) printf 'bat:bat' ;;
     tool/git) printf 'git:git' ;;
     tool/lazygit) printf 'lazygit:lazygit' ;;
+    tool/tmux) printf 'tmux:tmux' ;;
     tool/ripgrep) printf 'rg:rg' ;;
     tool/yazi) printf 'yazi:yazi' ;;
     prog-lang/python/uv) printf 'uv:uv' ;;
