@@ -111,8 +111,13 @@ notify-on-command-finish-after = 30s
 # Scrollback
 # -----------------------------------------------------------------------------
 
-# Increased from 10000: Claude Code sessions generate substantial output.
-scrollback-limit = 50000
+# Ghostty 1.4 renamed scrollback-limit (deprecated) and its compat layer
+# silently converted the old 50000 LINES into 50000 BYTES (~50KB) — a
+# massive semantic shrink. Set both caps explicitly; compression saves
+# 70-90% memory on idle surfaces (Claude Code sessions produce heavy output).
+scrollback-limit-lines = 50000
+scrollback-limit-bytes = 52428800
+scrollback-compression = true
 
 # -----------------------------------------------------------------------------
 # Selection & Clipboard
@@ -226,7 +231,11 @@ keybind = super+shift+left=move_tab:-1
 keybind = super+shift+right=move_tab:1
 
 # --- Quick Terminal ---
+# In-app binding plus a global one — the global variant works from any
+# application (system-wide Spotlight-style overlay), at the cost of
+# reserving Cmd+backtick system-wide.
 keybind = super+shift+l=toggle_quick_terminal
+keybind = global:super+grave_accent=toggle_quick_terminal
 
 # --- Passthrough ---
 # Let zsh handle these directly
