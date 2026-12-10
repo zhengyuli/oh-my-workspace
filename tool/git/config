@@ -147,6 +147,9 @@
 # Reuse Recorded Resolution — remember and replay conflict resolutions
 [rerere]
     enabled = true
+    # Store resolutions automatically after each manual fix (community
+    # default pairing with enabled; avoids forgetting to rerere-learn)
+    autoUpdate = true
 
 # -----------------------------------------------------------------------------
 # Commit Settings
