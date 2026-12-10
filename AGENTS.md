@@ -79,6 +79,7 @@ Organized by category in repository root:
 - `tool/` — CLI utilities (git, bat, tmux, lazygit, ripgrep, starship, yazi)
 - `prog-lang/` — Language runtimes (python/uv, typescript/bun)
 - `platform/` — Platform-specific configs (darwin)
+- `pkg-manager/` — Homebrew Brewfile (package manifest)
 
 Files map directly to their targets under `$XDG_CONFIG_HOME` via the built-in symlink engine.
 

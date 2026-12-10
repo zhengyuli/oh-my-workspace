@@ -1,11 +1,11 @@
 # oh-my-workspace
 
-> AI-era macOS developer workspace — AI agent configs, modern CLI tools, and opinionated dotfiles.
+> AI-era macOS developer workspace — modern CLI tools and opinionated dotfiles.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/Platform-macOS-lightgrey.svg)]()
 [![Shell: Zsh](https://img.shields.io/badge/Shell-Zsh-green.svg)]()
-[![Tests: 342](https://img.shields.io/badge/Tests-347%20passing-brightgreen.svg)]()
+[![Tests: 300](https://img.shields.io/badge/Tests-300%20passing-brightgreen.svg)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)]()
 
 ## Quick Start
@@ -42,7 +42,7 @@ That's it. Your development environment is ready.
 - **Git Workflow** — git + lazygit + git-delta + GPG signing support
 - **One-Command Setup** — `./setup.sh install --all` handles everything
 - **Clean Symlinks** — Built-in symlink engine manages dotfiles without cluttering `$HOME`
-- **Fully Tested** — 336 BATS tests verify all shell modules and setup scripts
+- **Fully Tested** — 300 BATS tests verify all shell modules and setup scripts
 
 ## Installation
 
@@ -118,17 +118,16 @@ Output shows:
 ```
 oh-my-workspace/
 ├── setup.sh              # Main setup script
-├── CLAUDE.md
+├── AGENTS.md             # Agent-neutral instruction hub
+├── CLAUDE.md             # Imports AGENTS.md for Claude Code
 ├── LICENSE
 ├── README.md
 │
 │
 ├── tests/                # BATS test suite (300 tests)
-│   ├── zsh-helper.bash   # Shared zsh test utilities
-│   ├── mocks/            # Mock dirs (setup/, zsh/)
-│   ├── *.bats           # Test files (the only test entries)
-│   ├── helpers/          # Invoked helpers (bats load libs, elisp scanner)
-│   └── mocks/            # Command mock scripts
+│   ├── *.bats            # Test files
+│   ├── helpers/          # bats load libs (zsh-helper, setup-helper) + elisp scanner
+│   └── mocks/            # Command mock scripts (setup/, zsh/)
 │
 ├── shell/                # Shell configuration
 │   └── zsh/              # ~/.config/zsh/, ~/.zshenv
@@ -494,7 +493,7 @@ The repository includes a comprehensive [BATS](https://github.com/bats-core/bats
 ### Running Tests
 
 ```bash
-# Run the full test suite (342 tests)
+# Run the full test suite (300 tests)
 bats tests/
 
 # Run tests for a specific module
@@ -515,7 +514,7 @@ Tests use BATS as the orchestrator with zsh subprocesses for zsh-specific module
 
 | File | Tests | Module |
 |------|-------|--------|
-| `setup.bats` | 79 | `setup.sh` (symlink engine, commands, validation) |
+| `setup.bats` | 80 | `setup.sh` (symlink engine, commands, validation) |
 | `zsh-env.bats` | 6 | `.zshenv` (XDG bootstrap) |
 | `zsh-00-env.bats` | 24 | `00-env.zsh` (environment variables) |
 | `zsh-05-path.bats` | 13 | `05-path.zsh` (PATH/FPATH) |
@@ -529,7 +528,7 @@ Tests use BATS as the orchestrator with zsh subprocesses for zsh-specific module
 | `zsh-70-tools.bats` | 18 | `70-tools.zsh` (tool integrations, git wrapper) |
 | `zsh-functions.bats` | 5 | `functions/` (brew-upgrade, jsonpp) |
 | `darwin-defaults.bats` | 8 | `platform/darwin/defaults.sh` (macOS prefs) |
-| `config-validation.bats` | 28 | All config files (TOML, YAML, git, ghostty, bat, tmux, editors, shell syntax) |
+| `config-validation.bats` | 27 | All config files (TOML, YAML, git, ghostty, bat, tmux, editors, shell syntax) |
 
 ### Conventions
 
