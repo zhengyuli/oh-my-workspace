@@ -70,13 +70,17 @@ window-padding-balance = true
 background-opacity = 0.98
 background-blur-radius = 20
 
-# "Tabs" embeds the tab bar in the titlebar; more compact than "transparent"
-# which stacks a separate native tab bar on top of the titlebar.
-# macOS titlebar bugs were fixed in Ghostty 1.2.3; now stable.
-macos-titlebar-style = tabs
-# Hide CWD proxy icon (only effective with native titlebar; tabs style has no
-# proxy icon, but this future-proofs if style changes)
-macos-titlebar-proxy-icon = hidden
+# New windows/tabs inherit CWD and font size from the previously focused window
+window-inherit-working-directory = true
+window-inherit-font-size = true
+# Open new tabs adjacent to the current tab (not at the end)
+window-new-tab-position = current
+# Never persist window layout (position, size, tabs, splits) across restarts
+window-save-state = never
+# Confirm before closing any terminal surface to prevent accidental loss
+confirm-close-surface = true
+# Dim unfocused splits to 60% opacity for visual focus distinction
+unfocused-split-opacity = 0.6
 
 # -----------------------------------------------------------------------------
 # Rendering
@@ -93,7 +97,9 @@ window-colorspace = display-p3
 # -----------------------------------------------------------------------------
 
 shell-integration = detect
-shell-integration-features = cursor,sudo,title
+# Pinned full list — 1.4 defaults include path/no-ssh-env/no-ssh-terminfo;
+# pinning prevents upstream default changes from changing behavior silently
+shell-integration-features = cursor,sudo,title,path,no-ssh-env,no-ssh-terminfo
 
 # -----------------------------------------------------------------------------
 # Notifications
@@ -106,6 +112,9 @@ notify-on-command-finish = unfocused
 # Suppress terminal bell; use desktop notification only (less disruptive)
 notify-on-command-finish-action = no-bell,notify
 notify-on-command-finish-after = 30s
+# Bell routing pinned explicitly (1.4 defaults: no-audio/attention/title/
+# border flash off) — prevents upstream default changes from sneaking in
+bell-features = system,no-audio,attention,title,no-border
 
 # -----------------------------------------------------------------------------
 # Scrollback
@@ -129,6 +138,14 @@ copy-on-select = clipboard
 # NOTE: valid option since Ghostty 1.1+; default is true but set explicitly
 selection-clear-on-typing = true
 
+# Allow reads/writes without prompting (personal machine, no secrets risk)
+clipboard-read = allow
+clipboard-write = allow
+# Trim trailing whitespace on copy to avoid invisible characters
+clipboard-trim-trailing-spaces = true
+# Warn before pasting multi-line content that may contain commands
+clipboard-paste-protection = true
+
 # -----------------------------------------------------------------------------
 # URL Handling
 # -----------------------------------------------------------------------------
@@ -137,18 +154,6 @@ selection-clear-on-typing = true
 link-url = true
 # Show a popup preview of the URL content before opening
 link-previews = true
-
-# -----------------------------------------------------------------------------
-# Clipboard
-# -----------------------------------------------------------------------------
-
-# Allow reads/writes without prompting (personal machine, no secrets risk)
-clipboard-read = allow
-clipboard-write = allow
-# Trim trailing whitespace on copy to avoid invisible characters
-clipboard-trim-trailing-spaces = true
-# Warn before pasting multi-line content that may contain commands
-clipboard-paste-protection = true
 
 # -----------------------------------------------------------------------------
 # Mouse
@@ -164,25 +169,6 @@ mouse-hide-while-typing = true
 term = xterm-ghostty
 # Unicode standard for grapheme width (correct for emoji, CJK, etc.)
 grapheme-width-method = unicode
-# Route bell to system notification (macOS)
-bell-features = system
-
-# -----------------------------------------------------------------------------
-# Multi-Surface Behavior
-# -----------------------------------------------------------------------------
-
-# New windows/tabs inherit CWD and font size from the previously focused window
-window-inherit-working-directory = true
-window-inherit-font-size = true
-# Open new tabs adjacent to the current tab (not at the end)
-window-new-tab-position = current
-# Never persist window layout (position, size, tabs, splits) across restarts
-window-save-state = never
-# Confirm before closing any terminal surface to prevent accidental loss
-confirm-close-surface = true
-# Dim unfocused splits to 60% opacity for visual focus distinction
-unfocused-split-opacity = 0.6
-
 # -----------------------------------------------------------------------------
 # Quick Terminal
 # -----------------------------------------------------------------------------
@@ -198,6 +184,14 @@ quick-terminal-animation-duration = 0.2
 # -----------------------------------------------------------------------------
 # macOS
 # -----------------------------------------------------------------------------
+
+# "Tabs" embeds the tab bar in the titlebar; more compact than "transparent"
+# which stacks a separate native tab bar on top of the titlebar.
+# macOS titlebar bugs were fixed in Ghostty 1.2.3; now stable.
+macos-titlebar-style = tabs
+# Hide CWD proxy icon (only effective with native titlebar; tabs style has no
+# proxy icon, but this future-proofs if style changes)
+macos-titlebar-proxy-icon = hidden
 
 # Treat left Option as Alt key (needed for Emacs-style keybindings in terminal)
 macos-option-as-alt = left
