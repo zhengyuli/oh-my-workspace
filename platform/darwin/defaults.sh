@@ -438,6 +438,13 @@ _restart_apps() {
 
 # Apply all macOS system defaults and restart affected applications.
 main() {
+  # Platform guard: pmset/nvram/chflags are macOS-only — fail fast with a
+  # clear message instead of tripping the ERR trap deep inside a domain.
+  if [[ "$(uname -s)" != "Darwin" ]]; then
+    printf 'error: this script is macOS-only (uname: %s)\n' "$(uname -s)" >&2
+    return 1
+  fi
+
   # Close System Preferences/Settings to avoid conflicts
   osascript -e 'tell application "System Preferences" to quit' 2>/dev/null
   osascript -e 'tell application "System Settings" to quit' 2>/dev/null
