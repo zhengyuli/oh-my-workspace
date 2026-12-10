@@ -111,8 +111,9 @@ time_format = "%m-%d %H:%M:%S"
 format = "[$time]($style)"
 style = "fg:overlay0"
 
-# Big Apple glyph (nf-md-apple, verified in SauceCodePro) closes the
-# left prompt group and doubles as the proxy indicator: sky (cyan)
+# Big Apple glyph (U+F302, metrically the largest apple in
+# SauceCodePro: 0.84x1.00em vs 0.63-0.83 for the alternatives) closes
+# the left prompt group and doubles as the proxy indicator: sky (cyan)
 # while https_proxy is set, overlay0 (dim) otherwise. Two mutually exclusive modules own the
 # glyph — per-module styles are static; command omitted, glyph comes from
 # `symbol` (no subprocess beyond the two `when` checks).
@@ -123,12 +124,12 @@ style = "fg:overlay0"
 # static, so the state selects the module.
 [env_var.https_proxy]
 disabled = false
-symbol = ""
+symbol = ""
 format = "[$symbol]($style)"
 style = "bold fg:sky"
 
 [custom.apple]
-symbol = ""
+symbol = ""
 when = 'test -z "$https_proxy"'
 format = "[$symbol]($style)"
 style = "fg:overlay0"
