@@ -1,5 +1,5 @@
 # starship.toml -*- mode: toml; -*-
-# Time-stamp: <2026-12-10 20:00:00 Thursday by zhengyu.li>
+# Time-stamp: <2026-12-10 21:00:00 Thursday by zhengyu.li>
 #
 # =============================================================================
 # Starship - Cross-shell prompt customization
@@ -12,202 +12,140 @@
 # History:
 #   2026-03-24 21:30 zhengyu li <lizhengyu419@outlook.com> created.
 #   2026-12-10 20:00 zhengyu li <lizhengyu419@outlook.com> rebuilt from the
-#     official catppuccin-powerline preset; re-integrated the apple proxy
-#     indicator, RAM pill, failure pill, full datetime, cmd_duration 1s.
+#     official catppuccin-powerline preset.
+#   2026-12-10 21:00 zhengyu li <lizhengyu419@outlook.com> simplified to a
+#     flat two-layer layout on the Mocha palette: line 1 = repo context
+#     (left) and clock/proxy LED (right), line 2 = input character.
 #
 # Commentary:
-#   Catppuccin Mocha powerline prompt: colored pill segments with rounded
-#   caps over a two-line layout. The Apple icon doubles as the proxy-state
-#   indicator (cyan = https_proxy active).
+#   Two-layer prompt on the Catppuccin Mocha palette. Flat colored text
+#   instead of powerline pills — palette accents only, no backgrounds.
+#   The Apple icon doubles as the proxy-state indicator (cyan = active).
 #
 # References:
 #   1. Starship Docs: https://starship.rs/config/
-#   2. Preset: https://starship.rs/presets/catppuccin-powerline
+#   2. Palette: https://github.com/catppuccin/catppuccin
 # =============================================================================
 
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# Two-layer layout: repo context on the left, clock + proxy LED pushed to
+# the right edge via $fill (main prompt channel — no RPROMPT overwrite).
+# Must stay ABOVE the first [table] — a root key after any table header
+# becomes a key of that table (tomllib calls this class of bug "silent").
 format = """
-[](red)\
-${custom.apple-proxy}\
-${custom.apple}\
-$username\
-$memory_usage\
-[](bg:peach fg:red)\
 $directory\
-[](bg:yellow fg:peach)\
 $git_branch\
 $git_status\
-[](fg:yellow bg:green)\
-$c\
-$rust\
-$golang\
-$nodejs\
-$bun\
-$php\
-$java\
-$kotlin\
-$haskell\
-$python\
-[](fg:green bg:sapphire)\
-$conda\
-$docker_context\
-[](fg:sapphire bg:lavender)\
-$time\
-[ ](fg:lavender)\
+$memory_usage\
 $cmd_duration\
 $status\
+$fill\
+$time\
+${custom.apple-proxy}\
+${custom.apple}\
 $line_break\
 $character"""
 
 palette = 'catppuccin_mocha'
 
-# Apple icon doubles as the proxy indicator: sky (cyan) while https_proxy
-# is set, crust (pill default) otherwise. Two mutually exclusive modules
-# own the glyph — per-module styles are static; command omitted, glyph
-# comes from `symbol` (no subprocess beyond the two `when` checks).
-[custom.apple-proxy]
-symbol = ""
-when = 'test -n "$https_proxy"'
-style = "bg:red fg:sky"
-format = '[ $symbol]($style)'
-
-[custom.apple]
-symbol = ""
-when = 'test -z "$https_proxy"'
-style = "bg:red fg:crust"
-format = '[ $symbol]($style)'
-
-[username]
-show_always = true
-style_user = "bg:red fg:crust"
-style_root = "bg:red fg:crust"
-format = '[ $user]($style)'
+# -----------------------------------------------------------------------------
+# Prompt Layers
+# -----------------------------------------------------------------------------
 
 [directory]
-style = "bg:peach fg:crust"
-format = "[ $path ]($style)"
+# One extra level over the default 3 — repo paths nest (tool/starship…)
 truncation_length = 4
 truncation_symbol = "…/"
-
-[directory.substitutions]
-"Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = "󰝚 "
-"Pictures" = " "
-"Developer" = "󰲋 "
+format = "[$path]($style) "
+style = "bold peach"
 
 [git_branch]
-symbol = ""
-style = "bg:yellow"
-format = '[[ $symbol $branch ](fg:crust bg:yellow)]($style)'
+symbol = ""
+format = "[$symbol $branch]($style) "
+style = "fg:yellow"
 
+# Dirty-tree glyphs only; counts stay visible ahead/behind
 [git_status]
-style = "bg:yellow"
-format = '[[($all_status$ahead_behind )](fg:crust bg:yellow)]($style)'
+format = "[$all_status$ahead_behind]($style) "
+style = "fg:red"
 
-[nodejs]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[bun]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[c]
-symbol = " "
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[rust]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[golang]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[php]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[java]
-symbol = " "
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[kotlin]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[haskell]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[python]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version)(\(#$virtualenv\)) ](fg:crust bg:green)]($style)'
-
-[docker_context]
-symbol = ""
-style = "bg:sapphire"
-format = '[[ $symbol( $context) ](fg:crust bg:sapphire)]($style)'
-
-[conda]
-symbol = "  "
-style = "fg:crust bg:sapphire"
-format = '[$symbol$environment ]($style)'
-ignore_base = false
-
-[time]
-disabled = false
-time_format = "%Y-%m-%d %H:%M:%S"
-style = "bg:lavender"
-format = '[[  $time ](fg:crust bg:lavender)]($style)'
-
-# RAM usage above 75% threshold only; SWAP display dropped by design
+# RAM pill only above 75%; SWAP display dropped by design
 [memory_usage]
 disabled = false
 threshold = 75
 symbol = "󰍛"
-style = "bg:yellow"
-format = '[[ $symbol RAM $ram ](fg:crust bg:yellow)]($style)'
+format = "[$symbol RAM $ram]($style) "
+style = "fg:overlay0"
 
-# Failure pill at line end; renders only on non-zero exit
+# Invisible space fill — the default "." symbol paints black dots
+# across the line middle; a space keeps right-edge alignment clean
+[fill]
+symbol = " "
+
+# Warn sooner on slow commands (default 2000ms)
+[cmd_duration]
+min_time = 1000
+format = "[ $duration]($style) "
+style = "fg:yellow"
+
+# Failure marker next to the context line; renders only on non-zero exit
 [status]
 disabled = false
-symbol = "✕ "
-style = "bg:red fg:crust"
-format = '[ $symbol$status ](fg:crust bg:red)'
+symbol = "✕"
+format = "[$symbol$status]($style) "
+style = "bold red"
 
-[line_break]
-disabled = true
+[time]
+disabled = false
+time_format = "%m-%d %H:%M:%S"
+format = "[$time]($style)"
+style = "fg:overlay0"
+
+# Apple icon doubles as the proxy indicator: sky (cyan) while https_proxy
+# is set, overlay0 (dim) otherwise. Two mutually exclusive modules own the
+# glyph — per-module styles are static; command omitted, glyph comes from
+# `symbol` (no subprocess beyond the two `when` checks).
+[custom.apple-proxy]
+symbol = ""
+when = 'test -n "$https_proxy"'
+style = "bold sky"
+format = "[$symbol]($style)"
+
+[custom.apple]
+symbol = ""
+when = 'test -z "$https_proxy"'
+style = "fg:overlay0"
+format = "[$symbol]($style)"
 
 [character]
-disabled = false
-success_symbol = '[❯](bold fg:green)'
-error_symbol = '[❯](bold fg:red)'
-vimcmd_symbol = '[❮](bold fg:green)'
-vimcmd_replace_one_symbol = '[❮](bold fg:lavender)'
-vimcmd_replace_symbol = '[❮](bold fg:lavender)'
-vimcmd_visual_symbol = '[❮](bold fg:yellow)'
+success_symbol = "[❯](bold fg:green)"
+error_symbol = "[❯](bold fg:red)"
+vimcmd_symbol = "[❮](bold fg:green)"
 
-[cmd_duration]
-show_milliseconds = true
-format = " in $duration "
-style = "bg:lavender"
-disabled = false
-min_time = 1000
-show_notifications = true
-min_time_to_notify = 45000
+# -----------------------------------------------------------------------------
+# Language & Tool Context (symbol + version, single muted accent)
+# -----------------------------------------------------------------------------
+
+[nodejs]
+format = "[$symbol( $version)]($style) "
+style = "fg:green"
+
+[bun]
+format = "[$symbol( $version)]($style) "
+style = "fg:green"
+
+[python]
+format = "[$symbol( $version)(\\(#$virtualenv\\))]($style) "
+style = "fg:green"
+
+[docker_context]
+format = "[$symbol( $context)]($style) "
+style = "fg:green"
+
+# -----------------------------------------------------------------------------
+# Palette — Catppuccin Mocha
+# -----------------------------------------------------------------------------
 
 [palettes.catppuccin_mocha]
 rosewater = "#f5e0dc"
@@ -236,87 +174,3 @@ surface0 = "#313244"
 base = "#1e1e2e"
 mantle = "#181825"
 crust = "#11111b"
-
-[palettes.catppuccin_frappe]
-rosewater = "#f2d5cf"
-flamingo = "#eebebe"
-pink = "#f4b8e4"
-mauve = "#ca9ee6"
-red = "#e78284"
-maroon = "#ea999c"
-peach = "#ef9f76"
-yellow = "#e5c890"
-green = "#a6d189"
-teal = "#81c8be"
-sky = "#99d1db"
-sapphire = "#85c1dc"
-blue = "#8caaee"
-lavender = "#babbf1"
-text = "#c6d0f5"
-subtext1 = "#b5bfe2"
-subtext0 = "#a5adce"
-overlay2 = "#949cbb"
-overlay1 = "#838ba7"
-overlay0 = "#737994"
-surface2 = "#626880"
-surface1 = "#51576d"
-surface0 = "#414559"
-base = "#303446"
-mantle = "#292c3c"
-crust = "#232634"
-
-[palettes.catppuccin_latte]
-rosewater = "#dc8a78"
-flamingo = "#dd7878"
-pink = "#ea76cb"
-mauve = "#8839ef"
-red = "#d20f39"
-maroon = "#e64553"
-peach = "#fe640b"
-yellow = "#df8e1d"
-green = "#40a02b"
-teal = "#179299"
-sky = "#04a5e5"
-sapphire = "#209fb5"
-blue = "#1e66f5"
-lavender = "#7287fd"
-text = "#4c4f69"
-subtext1 = "#5c5f77"
-subtext0 = "#6c6f85"
-overlay2 = "#7c7f93"
-overlay1 = "#8c8fa1"
-overlay0 = "#9ca0b0"
-surface2 = "#acb0be"
-surface1 = "#bcc0cc"
-surface0 = "#ccd0da"
-base = "#eff1f5"
-mantle = "#e6e9ef"
-crust = "#dce0e8"
-
-[palettes.catppuccin_macchiato]
-rosewater = "#f4dbd6"
-flamingo = "#f0c6c6"
-pink = "#f5bde6"
-mauve = "#c6a0f6"
-red = "#ed8796"
-maroon = "#ee99a0"
-peach = "#f5a97f"
-yellow = "#eed49f"
-green = "#a6da95"
-teal = "#8bd5ca"
-sky = "#91d7e3"
-sapphire = "#7dc4e4"
-blue = "#8aadf4"
-lavender = "#b7bdf8"
-text = "#cad3f5"
-subtext1 = "#b8c0e0"
-subtext0 = "#a5adcb"
-overlay2 = "#939ab7"
-overlay1 = "#8087a2"
-overlay0 = "#6e738d"
-surface2 = "#5b6078"
-surface1 = "#494d64"
-surface0 = "#363a4f"
-base = "#24273a"
-mantle = "#1e2030"
-crust = "#181926"
