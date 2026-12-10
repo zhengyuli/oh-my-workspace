@@ -40,7 +40,7 @@ if command -v starship &>/dev/null; then
   unset _starship_cache
 
   # Not all terminals support OSC 0 title escapes; check known-good ones.
-  local _osc_terms='(iTerm.app|WezTerm|ghostty|Apple_Terminal)'
+  _osc_terms='(iTerm.app|WezTerm|ghostty|Apple_Terminal)'
   if [[ "$TERM_PROGRAM" == ${~_osc_terms} ]] || \
      [[ "$TERM_PROGRAM" == tmux ]] || \
      [[ "$TERM" == alacritty* ]] || \

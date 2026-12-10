@@ -140,16 +140,17 @@ Rules:
 
 ## Indentation
 
-- **Within INI sections** (git config): indent key-value pairs with **tabs**
-  — git's own `--edit` output and community convention use tabs; the repo's
-  files already do. Other INI-like tools follow the tool's native style.
+- **Within INI sections** (git config): indent key-value pairs with
+  **4 spaces** — the repo's convention (git's own `--edit` output uses tabs,
+  but this repo standardizes on spaces). Other INI-like tools follow the
+  tool's native style.
 - **Flat key-value files** (ripgrep, ghostty): no indentation.
 
 ```conf
-# Git config — tab-indented within [section]
+# Git config — 4-space indent within [section]
 [core]
-	pager = delta
-	autocrlf = input
+    pager = delta
+    autocrlf = input
 
 # Ghostty/ripgrep — flat, no indentation
 font-family = "SauceCodePro Nerd Font"

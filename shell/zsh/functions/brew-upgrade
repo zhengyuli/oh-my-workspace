@@ -22,6 +22,6 @@
 #   brew-upgrade
 # =============================================================================
 emulate -L zsh
-brew update
-brew upgrade
+brew update || { print -u2 "brew update failed — keeping current index"; return 1 }
+brew upgrade || { print -u2 "brew upgrade failed"; return 1 }
 brew cleanup

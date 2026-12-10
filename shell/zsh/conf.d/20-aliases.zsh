@@ -87,8 +87,9 @@ fi
 
 # --- Grep ---
 alias grep='grep --color=auto'
-alias egrep='egrep --color=auto'
-alias fgrep='fgrep --color=auto'
+# grep -E/-F instead of egrep/fgrep — GNU grep >=3.8 deprecation warnings
+alias egrep='grep -E --color=auto'
+alias fgrep='grep -F --color=auto'
 
 # --- Disk Usage ---
 alias df='df -h'
