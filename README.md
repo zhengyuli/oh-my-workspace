@@ -123,7 +123,6 @@ oh-my-workspace/
 ├── LICENSE
 ├── README.md
 │
-│
 ├── tests/                # BATS test suite (300 tests)
 │   ├── *.bats            # Test files
 │   ├── helpers/          # bats load libs (zsh-helper, setup-helper) + elisp scanner
@@ -244,8 +243,12 @@ mkdir -p tool/mytool
 echo "my-setting = value" > tool/mytool/config.conf
 
 # Register in setup.sh:
-# 1. Add a _LINKS_mytool array entry in the registry section:
-#    readonly -a _LINKS_mytool=("tool/mytool" "$XDG_CONFIG_HOME/mytool")
+# 1. Add a _LINKS_tool_mytool array entry in the registry section
+#    (slashes/hyphens in the package name become underscores; each
+#    entry is "type:source:target" with type = dir|file):
+#    readonly -a _LINKS_tool_mytool=(
+#      "dir:.:${HOME}/.config/mytool"
+#    )
 # 2. Add "tool/mytool" to PKG_ALL array
 
 # Link the new package
@@ -262,6 +265,7 @@ echo "my-setting = value" > tool/mytool/config.conf
 | `tool/`     | CLI utilities      | git, bat, tmux, ripgrep, starship, yazi |
 | `prog-lang/`  | Language runtimes  | python/uv, typescript/bun |
 | `platform/` | Platform-specific  | darwin                    |
+| `pkg-manager/` | Package management | homebrew                |
 
 ### Overriding Defaults
 
@@ -293,6 +297,7 @@ The `99-local.zsh` file is sourced last in the conf.d loading order and is liste
 | Package                                      | Description                          |
 |----------------------------------------------|--------------------------------------|
 | [vim](https://www.vim.org/)                  | Highly configurable text editor  |
+| [neovim](https://neovim.io/)                 | Vim fork powering the Neovim half of the vimrc |
 | [emacs](https://www.gnu.org/software/emacs/) | Extensible, customizable text editor |
 
 ### Terminal
