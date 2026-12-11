@@ -35,7 +35,7 @@ FUNC_DIR="${BATS_TEST_DIRNAME}/../shell/zsh/functions"
 
 @test "jsonpp: formats valid JSON from stdin" {
   run_zsh_raw "
-    export PATH=\"${BATS_TEST_DIRNAME}/mocks/zsh:/usr/bin/:/bin\"
+    export PATH=\"${BATS_TEST_DIRNAME}/mocks/zsh:/usr/bin:/bin\"
     echo '{\"a\":1}' | source \"${FUNC_DIR}/jsonpp\"
   "
   [ "$status" -eq 0 ]
