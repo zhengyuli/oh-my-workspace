@@ -36,7 +36,12 @@
 
 ;; --- Go Mode Setup ---
 (defun omw/go-mode-setup ()
-  "Check required Go development tools and prompt to install if missing."
+  "Apply Go conventions: hard-tab indentation, gofmt parity.
+Mirrors editor/vim/vimrc (FileType go → noexpandtab).  gofmt rewrites
+space-indented code on every run, so spaces would cause diff churn."
+  (setq-local indent-tabs-mode t
+              tab-width 4)
+  (setq-local omw/prog-preserve-tabs t)
   (apply #'omw/tools-check-and-prompt omw/go-tool-specs))
 
 (use-package go-mode

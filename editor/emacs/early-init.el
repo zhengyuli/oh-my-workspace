@@ -49,6 +49,14 @@
 ;; Packages under XDG data, not ~/.emacs.d/elpa, for clean separation
 (setq package-user-dir (expand-file-name "emacs/elpa/" omw/xdg-data-home))
 
+;; Native compilation cache belongs in XDG cache, not config dir;
+;; startup-redirect-eln-cache is the supported API (Emacs 29+) and must
+;; run here, before the first .eln file is loaded.  Guarded: builds
+;; without native-comp support don't define native-comp-eln-load-path.
+(when (native-comp-available-p)
+  (startup-redirect-eln-cache
+   (expand-file-name "emacs/eln-cache/" omw/xdg-cache-home)))
+
 ;; --- Frame UI Suppression ---
 ;; Suppress before first frame renders to avoid visible flash
 (dolist (mode (list #'tool-bar-mode

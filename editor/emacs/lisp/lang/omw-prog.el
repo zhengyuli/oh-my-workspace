@@ -111,12 +111,18 @@ If no delimiter is found, show an error message."
         eglot-autoshutdown t))
 
 ;; --- Prog Before Save ---
+(defvar-local omw/prog-preserve-tabs nil
+  "When non-nil, skip buffer-wide `untabify' in `omw/prog-before-save'.
+Set buffer-locally by modes whose style requires literal tabs (e.g. Go).")
+
 (defun omw/prog-before-save ()
   "Run pre-save hooks for programming buffers.
-Updates copyright, timestamp, and untabifies."
+Updates copyright and timestamp, and untabifies unless
+`omw/prog-preserve-tabs' is set."
   (ignore-errors (copyright-update))
   (ignore-errors (time-stamp))
-  (untabify (point-min) (point-max))
+  (unless omw/prog-preserve-tabs
+    (untabify (point-min) (point-max)))
   nil)
 
 (define-minor-mode omw/prog-before-save-mode

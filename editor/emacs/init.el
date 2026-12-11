@@ -166,8 +166,9 @@ to more conservative values after the init phase completes.")
   (setq auto-package-update-delete-old-versions t))
 
 ;; --- Key Discovery ---
+;; which-key is built-in since Emacs 30 — use the builtin, not ELPA
 (use-package which-key
-  :ensure t
+  :ensure nil
   :defer t
   :hook (after-init . which-key-mode)
   :config
@@ -245,10 +246,6 @@ global-auto-revert-mode and midnight-mode."
   ;; Keep autosave files out of working directories
   (setq auto-save-list-file-prefix
         (expand-file-name "emacs/auto-save-list/.saves-" omw/xdg-data-home))
-
-  ;; Native compilation cache belongs in XDG cache, not config dir
-  (setq native-compile-target-directory
-        (expand-file-name "emacs/eln-cache/" omw/xdg-cache-home))
 
   ;; Centralized backups prevent .gitignore noise in every project
   (setq backup-directory-alist

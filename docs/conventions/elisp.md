@@ -392,8 +392,12 @@ Use `setq` for plain `defvar` variables and options without custom
 setters.  Use `setopt` (Emacs 29+) for `defcustom` variables — it fires
 the custom setter that `setq` silently bypasses (e.g., `setopt
 indicate-empty-lines t` triggers the display update `setq` would skip).
-Inside use-package, `:custom` is the defcustom equivalent.  When in
-doubt about a package variable, use `setopt`.
+Inside use-package, `:custom` is the defcustom equivalent.  In
+`:config` blocks, plain `setq` is acceptable for defcustoms that are
+pure storage (no custom setter, no side effects — e.g.
+`eglot-sync-connect`); a variable whose setter matters must go through
+`setopt` or `:custom`.  When in doubt about a package variable, use
+`setopt`.
 
 ### Hook Functions
 

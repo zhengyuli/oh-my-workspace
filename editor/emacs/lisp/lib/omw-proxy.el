@@ -40,9 +40,10 @@ activate changes after customizing this variable."
 (defun omw/show-http-proxy ()
   "Display current HTTP/HTTPS proxy configuration."
   (interactive)
-  (if url-proxy-services
-      (message "Current http proxy is %s." (cdr (nth 1 url-proxy-services)))
-    (message "No http proxy")))
+  (let ((entry (assoc "http" url-proxy-services)))
+    (if entry
+        (message "Current http proxy is %s." (cdr entry))
+      (message "No http proxy"))))
 
 ;; --- Set HTTP Proxy ---
 (defun omw/set-http-proxy (proxy)
@@ -53,7 +54,8 @@ variables (http_proxy, https_proxy, all_proxy), and subprocesses
 (Git, curl, wget, etc.).
 
 PROXY format: \"127.0.0.1:7890\" or \"http://127.0.0.1:7890\"
-Also supports: \"socks5://127.0.0.1:1080\" or \"http://user:pass@host:port\"
+Also supports: \"http://user:pass@host:port\".  HTTP/HTTPS proxies only —
+Emacs `url-proxy-services' has no socks5 transport.
 
 Bypass rules (no_proxy): localhost, 127.0.0.1, 10.*, 192.168.*"
   (interactive

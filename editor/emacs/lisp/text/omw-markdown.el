@@ -121,16 +121,11 @@ Keys: `header' foreground, `code-bg' and `code-fg' for code blocks.")
 ;; --- Markdown Mode Setup ---
 (defun omw/markdown-mode-setup ()
   "Apply custom settings for markdown mode."
-  (require 'visual-fill-column)
-
-  (setq-local fill-column omw/markdown-fill-column
-              visual-fill-column-width omw/markdown-fill-column
-              visual-fill-column-center-text t)
+  (setq-local fill-column omw/markdown-fill-column)
 
   (setq-local markdown-enable-math t
               markdown-hide-urls t)
   (auto-fill-mode 1)
-  (visual-fill-column-mode -1)
   ;; Graphical valign is more accurate; fall back to text alignment in TTY
   (if (display-graphic-p)
       (valign-mode 1)
