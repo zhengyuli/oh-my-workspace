@@ -27,7 +27,6 @@ MODULE="${BATS_TEST_DIRNAME}/../shell/zsh/conf.d/50-prompt.zsh"
 @test "starship cache reused when fresh" {
   mkdir -p "${HOME}/.cache/zsh"
   echo '# cached' > "${HOME}/.cache/zsh/starship-init.zsh"
-  sleep 0.1
   touch "${HOME}/.cache/zsh/starship-init.zsh"
 
   run zsh -c "

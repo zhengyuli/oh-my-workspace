@@ -109,6 +109,9 @@ if stale:
 # -----------------------------------------------------------------------------
 
 @test "lazygit config.yml is valid YAML" {
+  if ! python3 -c 'import yaml' 2>/dev/null; then
+    skip "PyYAML not installed (tomllib tests use stdlib; yaml needs PyYAML)"
+  fi
   run python3 -c "
 import yaml, sys
 with open(sys.argv[1]) as f:

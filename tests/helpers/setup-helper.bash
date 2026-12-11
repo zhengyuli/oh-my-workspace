@@ -1,4 +1,4 @@
-# test_helper.bash — shared BATS setup/teardown
+# setup-helper.bash — shared BATS setup/teardown for setup.bats
 
 # Source setup.sh with an optional workspace directory override.
 # Usage:

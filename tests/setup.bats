@@ -287,9 +287,13 @@ load "helpers/setup-helper"
 
 @test "_collect_links: resolves per-package nameref" {
   _source_setup
-  local -a _LINK_SRCS _LINK_DESTS
-  run _collect_links "tool/git"
-  (( status == 0 ))
+  _LINK_SRCS=()
+  _LINK_DESTS=()
+  _collect_links "tool/git"
+  (( ${#_LINK_SRCS[@]} == 1 ))
+  (( ${#_LINK_DESTS[@]} == 1 ))
+  [[ "${_LINK_SRCS[0]}" == "${WORKSPACE_DIR}/tool/git" ]]
+  [[ "${_LINK_DESTS[0]}" == "${HOME}/.config/git" ]]
 }
 
 @test "_collect_links: returns 1 for unknown package" {
