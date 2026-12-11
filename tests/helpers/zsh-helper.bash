@@ -11,7 +11,20 @@
 # Uses BATS `run` internally so $status and $output are available after call.
 run_zsh() {
   local module="$1"
-  local expr="${2:-true}"
+  run_zsh_raw "source \"${module}\"" "${2:-true}"
+}
+
+# Raw variant: run an arbitrary zsh snippet in the standard isolated env.
+# Usage: run_zsh_raw [prelude] [zsh_expression]
+#
+# PRELUDE runs after the standard exports — it may override PATH/vars or
+# seed fixture stubs — and before EXPR; typically: fixtures + source a
+# module.  Both arguments default to empty so the snippet's OWN last
+# command determines $status (do not add a trailing no-op).  Same
+# quoting caveat as run_zsh applies (escape \$ for zsh-only expansion).
+run_zsh_raw() {
+  local prelude="${1:-}"
+  local expr="${2:-}"
 
   run zsh -c "
     export HOME=\"${HOME}\"
@@ -26,11 +39,10 @@ run_zsh() {
 
     mkdir -p \"\$XDG_CACHE_HOME/zsh\" \"\$XDG_STATE_HOME/zsh\"
 
-    source \"${module}\"
+    ${prelude}
     ${expr}
   "
 }
-
 setup_zsh_env() {
   export ORIG_HOME="${HOME}"
   export HOME="${BATS_TEST_TMPDIR}/home"

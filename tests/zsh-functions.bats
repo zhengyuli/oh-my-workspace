@@ -9,8 +9,7 @@ teardown() { teardown_zsh_env; }
 FUNC_DIR="${BATS_TEST_DIRNAME}/../shell/zsh/functions"
 
 @test "brew-upgrade: calls update, upgrade, cleanup in order" {
-  run zsh -c "
-    export HOME=\"${HOME}\"
+  run_zsh_raw "
     export PATH=\"${BATS_TEST_DIRNAME}/mocks/zsh:/usr/bin:/bin\"
     export MOCK_BREW_LOG=\"${MOCK_BREW_LOG}\"
     source \"${FUNC_DIR}/brew-upgrade\"
@@ -25,8 +24,7 @@ FUNC_DIR="${BATS_TEST_DIRNAME}/../shell/zsh/functions"
 
 @test "brew-upgrade: propagates brew failure" {
   export MOCK_BREW_RC=1
-  run zsh -c "
-    export HOME=\"${HOME}\"
+  run_zsh_raw "
     export PATH=\"${BATS_TEST_DIRNAME}/mocks/zsh:/usr/bin:/bin\"
     export MOCK_BREW_LOG=\"${MOCK_BREW_LOG}\"
     export MOCK_BREW_RC=\"${MOCK_BREW_RC}\"
@@ -36,8 +34,7 @@ FUNC_DIR="${BATS_TEST_DIRNAME}/../shell/zsh/functions"
 }
 
 @test "jsonpp: formats valid JSON from stdin" {
-  run zsh -c "
-    export HOME=\"${HOME}\"
+  run_zsh_raw "
     export PATH=\"${BATS_TEST_DIRNAME}/mocks/zsh:/usr/bin/:/bin\"
     echo '{\"a\":1}' | source \"${FUNC_DIR}/jsonpp\"
   "
@@ -48,8 +45,7 @@ FUNC_DIR="${BATS_TEST_DIRNAME}/../shell/zsh/functions"
 @test "jsonpp: formats valid JSON from file argument" {
   local json_file="${BATS_TEST_TMPDIR}/test.json"
   printf '{"b": 2}\n' > "$json_file"
-  run zsh -c "
-    export HOME=\"${HOME}\"
+  run_zsh_raw "
     export PATH=\"/usr/bin:/bin:${BATS_TEST_DIRNAME}/mocks/zsh\"
     source \"${FUNC_DIR}/jsonpp\" \"${json_file}\"
   "
@@ -58,8 +54,7 @@ FUNC_DIR="${BATS_TEST_DIRNAME}/../shell/zsh/functions"
 }
 
 @test "jsonpp: exits non-zero on invalid JSON" {
-  run zsh -c "
-    export HOME=\"${HOME}\"
+  run_zsh_raw "
     export PATH=\"/usr/bin:/bin:${BATS_TEST_DIRNAME}/mocks/zsh\"
     echo 'not json' | source \"${FUNC_DIR}/jsonpp\" 2>&1
   "
