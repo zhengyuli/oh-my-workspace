@@ -103,10 +103,10 @@ When enabled, dired-omit-mode is enabled in all dired buffers."
   "Apply custom settings for dired mode."
   (set-face-attribute 'dirvish-hl-line nil
                       :inherit nil :extend nil
-                      :background nil :foreground "#5DADE2")
+                      :background 'unspecified :foreground "#5DADE2")
   (set-face-attribute 'dirvish-hl-line-inactive nil
                       :inherit nil :extend nil
-                      :background nil :foreground nil)
+                      :background 'unspecified :foreground 'unspecified)
   (dired-omit-mode (if omw/omit-global-mode 1 -1)))
 
 ;; --- Dired ---
